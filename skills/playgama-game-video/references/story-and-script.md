@@ -29,7 +29,7 @@ showed up. Collect these first, and write only from them.
   2. `start_archive_upload` (the build is sent)
   3. `get_archive_status`: "Bridge SDK found · PASSED"
   4. `start_cover_upload` ×3 (the covers)
-  5. `publish_sandbox`: a public playable link
+  5. `publish_for_qualification`: a public playable link
 
 Where to find them:
 - **The developer's own chat with the agent.** Ask them to paste or export the parts they want to show, with their

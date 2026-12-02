@@ -74,21 +74,21 @@ if (junk.length) add('WARN', '', 'system files in the build (pack.mjs leaves the
 const maps = files.filter((f) => /\.map$/i.test(f.rel));
 if (maps.length) add('WARN', '', `${maps.length} source map file(s), ${mb(maps.reduce((s, f) => s + f.size, 0))}: not needed by players`);
 
-// 1.1.1 Bridge: present, and new enough for the sandbox (2.2.0); SDK: its config beside index.html
+// 1.1.1 Bridge: present, and new enough to publish for qualification (2.2.0); SDK: its config beside index.html
 const index = texts.find((f) => f.rel === 'index.html');
 const cdn = [...new Set(texts.flatMap((f) => f.body.match(/https?:\/\/bridge\.playgama\.com\/[^\s"'<>)]+/g) || []))];
 const local = files.filter(bridgeFile).map((f) => f.rel);
 const anyBridge = cdn.length || local.length || where(/@playgama\/bridge|bridge\.initialize\s*\(/).length;
-if (!anyBridge) add('FAIL', '1.1.1', 'no Playgama Bridge SDK found: every game needs it, the sandbox included (playgama-bridge skill)');
+if (!anyBridge) add('FAIL', '1.1.1', 'no Playgama Bridge SDK found: every game needs it, a game in qualification included (playgama-bridge skill)');
 else {
   const v1 = cdn.filter((u) => /\/v1\//.test(u));
-  if (v1.length) add('FAIL', '1.1.1', 'Bridge v1 from the CDN: the sandbox takes 2.2.0 or newer (wiki: migration-v1-to-v2)', v1);
+  if (v1.length) add('FAIL', '1.1.1', 'Bridge v1 from the CDN: publishing for qualification takes 2.2.0 or newer (wiki: migration-v1-to-v2)', v1);
   else add('PASS', '1.1.1', 'Playgama Bridge is in the build', [...cdn, ...local]);
   for (const f of texts.filter(bridgeFile)) {
     const v = (f.body.match(/\bversion\s*[:=]\s*["'](\d+)\.(\d+)\.(\d+)["']/) || []).slice(1).map(Number);
     if (v.length === 3) {
       const ok = v[0] > 2 || (v[0] === 2 && v[1] >= 2);
-      add(ok ? 'PASS' : 'FAIL', '1.1.1', `${f.rel} reads as Bridge ${v.join('.')}` + (ok ? '' : ': the sandbox takes 2.2.0 or newer'));
+      add(ok ? 'PASS' : 'FAIL', '1.1.1', `${f.rel} reads as Bridge ${v.join('.')}` + (ok ? '' : ': publishing for qualification takes 2.2.0 or newer'));
     }
   }
   if (!files.some((f) => /(^|\/)playgama-bridge-config\.json$/.test(f.rel)))
