@@ -7,7 +7,8 @@ license: Apache-2.0
 # Integrating Playgama Bridge
 
 Playgama Bridge is one SDK for ads, saves, leaderboards, payments and analytics on every platform Playgama publishes
-to. Every game on Playgama runs it, the public sandbox included, and the sandbox takes **Bridge 2.2.0 or newer**.
+to. Every game on Playgama runs it, a game in qualification included, and publishing for qualification takes
+**Bridge 2.2.0 or newer**.
 Outside a real platform (on localhost, for instance) Bridge runs a mock platform whose calls return safe defaults
 instead of throwing, so the game can be built and tried before it is published.
 

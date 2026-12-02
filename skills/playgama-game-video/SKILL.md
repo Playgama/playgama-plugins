@@ -170,7 +170,7 @@ screenshot or a clip of the game (see "Pictures of the game").
   - Translate them into the video's language, but don't reword them.
   - Cut a long one with "[…]" rather than paraphrasing it.
   - Agent steps are the real tool calls in their real order, for example `create_application` →
-    `start_archive_upload` → `get_archive_status` (PASSED) → `publish_sandbox` (a public link).
+    `start_archive_upload` → `get_archive_status` (PASSED) → `publish_for_qualification` (a public link).
 - **Your own art only.** Show no other game's characters, logo or art, even when your game is "like" it: name the
   genre instead ("a horror escape game"), not another game.
 - **Playgama is said "play-GAH-ma".** English voices say "play-GAY-ma" unless you steer them
