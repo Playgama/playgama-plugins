@@ -15,7 +15,7 @@ Try:
 
 | Part | What it does |
 |---|---|
-| **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and requests, impressions, clicks and net revenue by day and by ad unit |
+| **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit |
 | **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js with the `playgama` bidder and follows your choice, registers the site, wires the ads in from the live documentation, checks the integration against a checklist, and reads revenue by a fixed method |
 
 ## Install
@@ -54,7 +54,7 @@ without a publisher account, its Owner gets one the same way. You can see and re
 
 - **The MCP server** at `https://ads.playgama.com/mcp` acts on your own ad account only, after you sign in. Through it
   the agent adds, switches and removes sites, creates, edits and deletes ad units, sets the consent banner source,
-  banner refresh and your own ads.txt lines, and asks Playgama to fetch a site's public ads.txt. Tools that replace or
+  and banner refresh, and asks Playgama to fetch a site's public ads.txt. Tools that replace or
   remove something are marked destructive, so your client asks first.
 - **Terms.** The agent can't accept an integration's terms: the tool answers a link, and you accept in the browser.
 - **The skill** runs nothing of its own: it has no scripts and no hooks. It reads Playgama's public documentation and

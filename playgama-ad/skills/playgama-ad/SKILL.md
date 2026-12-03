@@ -82,9 +82,9 @@ sign in, add the site, put the real ids in, publish ads.txt.
      the site's Prebid config. Leave the other bidders, the price settings and the ad server calls as they are.
 7. **ads.txt.** Each site in `get_ad_account` has `ads_txt.expected`: the lines to publish at
    `https://<domain>/ads.txt`. Add them to the file the site already has and keep every other seller's line. Or,
-   when the account has an `ads_txt_url`, the site redirects `/ads.txt` to it and the user's other lines are kept
-   there with `set_ads_txt_own_lines`. After the site is deployed, `check_ads_txt` says which expected lines are
-   still missing.
+   when the account has an `ads_txt_url` and the site sells through no one else, the site may redirect `/ads.txt`
+   to it: that file holds only Playgama's lines. After the site is deployed, `check_ads_txt` says which expected
+   lines are still missing.
 8. **Check** against [references/checklist.md](references/checklist.md).
 9. **Report** what you changed and where, what you checked and how, what only the live site can show, and what the
    user still has to do (deploy, publish ads.txt, accept terms).
