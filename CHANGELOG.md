@@ -20,6 +20,9 @@ sandbox, and screenshots and a trailer from the agent.
 - Screenshots reach the catalog with an update or a submit sent after their upload, each once, at the end of the game's
   gallery. The trailer reaches it only with a submit that a moderator publishes, up to 100 MiB, and only while the
   catalog game shows no video.
+- One picture is left in this edition: the listing icon, in the place the directory reads it from by default, with no
+  `icon` field. The directory refused 1.6.0 for "images or fonts that can't be checked", and the Antigravity logo isn't
+  needed here. The main branch keeps both pictures as they were.
 
 ## 1.5.1, the Claude directory edition
 

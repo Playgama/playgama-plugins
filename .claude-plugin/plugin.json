@@ -26,7 +26,6 @@
       "url": "https://developer.playgama.com/api/mcp"
     }
   },
-  "icon": "./assets/logo.png",
   "documentationUrl": "https://wiki.playgama.com/playgama/mcp",
   "supportUrl": "https://wiki.playgama.com/playgama/mcp",
   "privacyPolicyUrl": "https://playgama.com/confidential",
