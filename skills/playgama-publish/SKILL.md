@@ -165,8 +165,11 @@ the same tools.
 ## 9. Afterwards
 
 - **An update**: a new build, a new archive with a new version in its name, publish with an `updateNote`.
-- **The catalog**: `get_submission_state` says what moderation still needs. The developer submits in the console;
-  you can't, and neither can you roll back, delete things or upload other assets.
+- **The catalog**: a game that meets its qualification targets goes to review on its own, unless the developer chose
+  Don't move to catalog on its card in the console (`verdictHandoverOff` in `get_qualification_state`); say which
+  applies, and don't call meeting the targets a place in the catalog — moderation decides. Otherwise
+  `get_submission_state` says what moderation still needs. The developer submits in the console; you can't, and
+  neither can you roll back, delete things or upload other assets.
 - **An update of a game live in the catalog** can skip moderation. `get_submission_state` with the `archiveId` and
   `reviewType: AUTO` says whether it would be refused and why; fix that first. Then ask the developer once, naming the
   game, the build and that every catalog player gets it with no moderator checking it, and **go on only on their
