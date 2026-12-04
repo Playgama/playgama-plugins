@@ -158,8 +158,9 @@ the same tools.
 - `get_qualification_share` has a ready post and share links: give them to the developer.
 - `get_qualification_traffic` says what's on offer. A referral bonus needs no post. The share bonus needs 1 or 2 public
   posts that the developer has actually published: ask for their links and never make one up. A campaign can't be
-  undone, so **ask before `start_qualification_traffic`**, then follow its run until it leaves PENDING. Present a free boost
-  without a dollar amount. Paid traffic is the developer's, in the console.
+  undone, so **ask before `start_qualification_traffic`**, then follow its run until it leaves PENDING. A run with
+  `awaitingScreening: true` starts by itself after the game's content check: tell the developer and don't poll it.
+  Present a free boost without a dollar amount. Paid traffic is the developer's, in the console.
 
 ## 9. Afterwards
 
