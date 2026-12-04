@@ -106,14 +106,14 @@ sign in, add the site, put the real ids in, publish ads.txt.
      as `adUnitId`, the way the site's other bidders are added. Apply the bidder page's consent and storage notes to
      the site's Prebid config. Leave the other bidders, the price settings and the ad server calls as they are.
 7. **ads.txt.** Each site in `get_ad_account` has `ads_txt.expected`: the lines to publish at
-   `https://<domain>/ads.txt`. Add them to the file the site already has and keep every other seller's line. Or,
-   when the account has an `ads_txt_url` and the site sells through no one else, the site may redirect `/ads.txt`
-   to it: that file holds only Playgama's lines. The file must answer as plain text; a redirect is followed, but
-   not one that redirects again after leaving the site. After the site is deployed, call `check_ads_txt`: an empty
-   `error` and no `missing_lines` is a pass, `missing_lines` are the records to add, and an `error` says why the
-   file could not be read. Adding or switching a site runs the check at once, Playgama repeats it daily, and
-   `get_ad_account` answers the saved result as the site's `ads_txt.last_check` (null before the first check).
-   The saved result decides whether the site is sold.
+   `https://<domain>/ads.txt`. Add them to the file the site already has and keep every other seller's line. Or, when
+   the account has an `ads_txt_url` and the site sells through no one else, the site may redirect `/ads.txt` to it:
+   that file holds only Playgama's lines. The file must answer as plain text; a redirect is followed, but not one that
+   redirects again after leaving the site. After the site is deployed, call `check_ads_txt`: an empty `error` and no
+   `missing_lines` is a pass, `missing_lines` are the records to add, and an `error` says why the file could not be
+   read, except `pending`: that check is still running, so ask again in a minute. Adding or switching a site runs the
+   check at once, Playgama repeats it daily, and `get_ad_account` answers the saved result as the site's
+   `ads_txt.last_check` (null before the first check). The saved result decides whether the site is sold.
 8. **Check** against [references/checklist.md](references/checklist.md).
 9. **Report** what you changed and where, what you checked and how, what only the live site can show, and what the
    user still has to do (deploy, publish ads.txt, accept terms).
