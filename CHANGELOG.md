@@ -36,21 +36,20 @@ scripts. This edition is 1.5.1 without them:
 
 No `.mcp.json` any more: Antigravity's strict check flags that file, and its plugin directory takes no warnings.
 
-- Claude Code reads the Playgama MCP server from `.claude-plugin/plugin.json` (`mcpServers`), Codex from
-  `codex-mcp.json` (`.codex-plugin/plugin.json` names it) and Antigravity from `mcp_config.json`. The server, its address
-  and its name `playgama` are the same in all three.
+- Claude Code reads the Playgama MCP server from its manifest (`mcpServers`), Codex from `codex-mcp.json` (its manifest
+  names it) and Antigravity from `mcp_config.json`. The server, its address and its name `playgama` are the same in all
+  three.
 
 ## 1.5.0
 
 Google Antigravity.
 
-- The plugin installs in Antigravity with its own manifest, `.antigravity-plugin/plugin.json` (name, logo, suggested
-  prompts), and `mcp_config.json`, the file Antigravity reads the Playgama MCP server from. Claude Code and Codex keep
-  reading `.mcp.json`.
+- The plugin installs in Antigravity with its own manifest (name, logo, suggested prompts) and `mcp_config.json`, the
+  file Antigravity reads the Playgama MCP server from. Claude Code and Codex keep reading `.mcp.json`.
 - In Antigravity the plugin is named `playgama`. Antigravity names a tool `mcp_<plugin>_<server>_<tool>` and drops any
   name longer than 64 characters: under `playgama-developer-cabinet` it dropped six of the 37 tools, the game analytics
   among them. Claude Code, Codex and OpenAI keep `playgama-developer-cabinet`.
-- `assets/logo-antigravity.png` is the same logo with the transparent margin Antigravity asks for.
+- Antigravity gets its own copy of the logo, with the transparent margin it asks for.
 - Signing in from Antigravity works since the Playgama server accepts its callback (2026-11-06). The README and
   playgama-publish say how to sign in there, and which `agent` and `model` Antigravity with Gemini Flash is.
 
