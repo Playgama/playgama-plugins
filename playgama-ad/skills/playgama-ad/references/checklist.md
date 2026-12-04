@@ -46,7 +46,7 @@ For each format the project uses:
 ## 5. The account side
 
 - `get_ad_account` shows the site with the integration the code uses.
-- `check_ads_txt` reports no missing lines for the site, once it is deployed.
+- `check_ads_txt` answers an empty `error` and no `missing_lines` for the site, once it is deployed.
 - No integration of the site is waiting for its terms (`terms_to_accept`).
 
 ## What needs the real environment

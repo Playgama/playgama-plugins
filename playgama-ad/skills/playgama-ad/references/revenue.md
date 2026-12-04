@@ -2,14 +2,17 @@
 
 Every figure comes from the tools. `get_ad_revenue` answers, for each account: totals, a row per UTC day, and a row
 per ad unit with its placement — impressions, clicks and net revenue, with the net eCPM of the totals and of each unit.
-`get_ad_account` answers the statuses: each site's ads.txt check, the account's stage and its ad units.
+A unit's row with `is_active: false` is a unit that has been deleted since. There is no split by site: an account's
+figures cover all its sites. `get_ad_account` answers the statuses: each site's ads.txt check, the account's stage
+and its ad units.
 
 ## The method
 
 1. **Name the measure and the two periods.** "Revenue dropped" becomes net revenue for one range against another of
    the same length and the same weekdays: last 7 days against the 7 before, not a Monday against a Sunday, and not a
    week with a holiday against a plain one without saying so. The current day is incomplete: leave it out or say it
-   is partial. Ask for both ranges with `from` and `to`; a range reaches back 90 days at most.
+   is partial. Ask for both ranges with `from` and `to` (never together with `days`); a range reaches back 90 days
+   at most.
 2. **Split revenue into its parts.** Net revenue = impressions × net CPM ÷ 1000. For both periods put side by side:
    impressions, net CPM, revenue. One of them moved first:
    - **impressions fell** — fewer ads were shown: less traffic, a release that calls ads less often, a broken or
@@ -21,10 +24,14 @@ per ad unit with its placement — impressions, clicks and net revenue, with the
    carries the change or all of them do. A change on one unit points at that unit's code or settings; a change
    everywhere points at traffic, the account or the market.
 4. **Read the statuses.**
-   - *ads.txt:* a site's `last_check` with missing lines or a fetch error means buyers may not accept the site's
-     inventory. Run `check_ads_txt` for a fresh answer.
-   - *Stage:* the account's stage sets which demand competes for its impressions. A lower stage has less of it.
-   - *Ad units:* a disabled or deleted unit, or a floor raised recently, shows as lost impressions on that unit.
+   - *ads.txt:* a site's `last_check` with `missing_lines` or an `error` means the site is not sold in full, or at
+     all. Run `check_ads_txt` for a fresh answer.
+   - *Stage:* the account's `stage`, 1 to 3, is its Level in the cabinet, and sets which buyers compete for its
+     impressions: Playgama's advertisers at 1, external ad buyers too at 2, Google's buyers too at 3. The next
+     level asks for a daily ad reach, passed traffic quality and content reviews and a verified ads.txt; no tool
+     changes the stage. The requirements and the account's progress are on the cabinet's Overview page
+     (`https://ads.playgama.com`).
+   - *Ad units:* a disabled or deleted unit shows as lost impressions on that unit.
 5. **Look at the project when the numbers point there.** A drop in impressions that begins on a release day sends you
    to the code: what changed in when and how often ads are requested.
 
