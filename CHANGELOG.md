@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.6.0
+
+Qualification instead of the sandbox, and screenshots and a trailer from the agent.
+
+- The Playgama MCP server renamed its sandbox tools (server 1.13.0): `publish_sandbox` is now `publish_for_qualification`,
+  `get_sandbox_state` is `get_qualification_state`, `get_sandbox_share` is `get_qualification_share`,
+  `get_sandbox_traffic` is `get_qualification_traffic`, `start_sandbox_traffic` is `start_qualification_traffic`, and the
+  launch path's step `sandbox` is `qualification`. playgama-publish names the new tools, and its section 7 is "Publish
+  for qualification". The server still accepts the former names; if a client still lists them, the skill says they are
+  the same tools.
+- playgama-bridge and `precheck.mjs`: publishing for qualification takes Bridge 2.2.0 or newer. playgama-game-video's
+  example of an agent's steps calls `publish_for_qualification`. The catalog descriptions for Claude Code and Codex and
+  the README say qualification instead of the sandbox.
+- playgama-publish offers screenshots and a short horizontal trailer after the covers: the launch path has an optional
+  media step, and each file goes through `start_media_upload`, an upload and `confirm_media_upload`. The developer may
+  skip them, and the step never holds the path.
+- Screenshots reach the catalog with an update or a submit sent after their upload, each once, at the end of the game's
+  gallery. The trailer reaches it only with a submit that a moderator publishes, up to 100 MiB, and only while the
+  catalog game shows no video.
+
 ## 1.5.1
 
 No `.mcp.json` any more: Antigravity's strict check flags that file, and its plugin directory takes no warnings.
