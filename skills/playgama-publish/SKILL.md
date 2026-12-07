@@ -201,7 +201,10 @@ the same tools.
   [QA before publication](#qa-before-publication). After results or an explicit skip, ask for publication approval
   once. Name the game and build, and explain that all catalog players receive the update without moderation.
   **Proceed only on an explicit yes to this update.** Do not name a trailer or videos in the `updateNote`: an update without moderation does
-  not carry them, and an update for them alone changes nothing players see. `send_playgama_catalog_update` takes the build and a
+  not carry them, and an update for them alone changes nothing players see. If the `media` step of `get_launch_steps`
+  still lists `trailer` in `missingMedia`, offer a trailer once, as for a new game: it reaches the catalog with the next
+  submit to moderation, which the developer sends in the console, and only while the game there shows no video.
+  `send_playgama_catalog_update` takes the build and a
   required `updateNote`, written as for qualification, and answers a `releaseId`: follow the PLAYGAMA publication with
   that `releaseId` in `get_publications` until it is PUBLISHED. FAILED means players keep the previous build: tell the
   developer.
