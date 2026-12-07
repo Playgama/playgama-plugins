@@ -174,8 +174,11 @@ the same tools.
   `reviewType: AUTO` says whether it would be refused and why; fix that first. Then ask the developer once, naming the
   game, the build and that every catalog player gets it with no moderator checking it, and **go on only on their
   explicit yes to this update**. Do not name a trailer or videos in the `updateNote`: an update without moderation does
-  not carry them, and an update for them alone changes nothing players see. `send_playgama_catalog_update` takes the build and a
-  required `updateNote`, written as for qualification, and answers a `releaseId`: follow the PLAYGAMA publication with
+  not carry them, and an update for them alone changes nothing players see. If the `media` step of `get_launch_steps`
+  still lists `trailer` in `missingMedia`, offer a trailer once, as for a new game: it reaches the catalog with the next
+  submit to moderation, which the developer sends in the console, and only while the game there shows no video.
+  `send_playgama_catalog_update` takes the build and a required `updateNote`, written as for qualification, and
+  answers a `releaseId`: follow the PLAYGAMA publication with
   that `releaseId` in `get_publications` until it is PUBLISHED. FAILED means players keep the previous build: tell the
   developer.
 - **Data**: read `get_game_telemetry_guide` before the game is finished and add the events it asks for. Once players
