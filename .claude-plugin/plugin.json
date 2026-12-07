@@ -1,7 +1,7 @@
 {
   "name": "playgama-developer-cabinet",
   "displayName": "Playgama for Developers",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Publish and manage HTML5 games on Playgama from an agent: create games, upload builds and covers, edit in-app products and leaderboards, get QA links, publish a game for qualification at a playable link and bring its first players. Its skills check and pack a build and integrate the Bridge SDK.",
   "author": {
     "name": "Playgama",
