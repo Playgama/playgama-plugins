@@ -166,14 +166,18 @@ the same tools.
 - `get_qualification_share` has a ready post and share links: give them to the developer.
 - `get_qualification_traffic` says what's on offer. A referral bonus needs no post. The share bonus needs 1 or 2 public
   posts that the developer has actually published: ask for their links and never make one up. A campaign can't be
-  undone, so **ask before `start_qualification_traffic`**, then follow its run until it leaves PENDING. Present a free boost
-  without a dollar amount. Paid traffic is the developer's, in the console.
+  undone, so **ask before `start_qualification_traffic`**, then follow its run until it leaves PENDING. A run with
+  `awaitingScreening: true` starts by itself after the game's content check: tell the developer and don't poll it.
+  Present a free boost without a dollar amount. Paid traffic is the developer's, in the console.
 
 ## 9. Afterwards
 
 - **An update**: a new build, a new archive with a new version in its name, publish with an `updateNote`.
-- **The catalog**: `get_submission_state` says what moderation still needs. The developer submits in the console;
-  you can't, and neither can you roll back, delete things or upload other assets.
+- **The catalog**: a game that meets its qualification targets goes to review on its own, unless the developer chose
+  Don't move to catalog on its card in the console (`verdictHandoverOff` in `get_qualification_state`); say which
+  applies, and don't call meeting the targets a place in the catalog — moderation decides. Otherwise
+  `get_submission_state` says what moderation still needs. The developer submits in the console; you can't, and
+  neither can you roll back, delete things or upload other assets.
 - **An update of a game live in the catalog** can skip moderation. `get_submission_state` with the `archiveId` and
   `reviewType: AUTO` says whether it would be refused and why; fix that first. Then ask the developer once, naming the
   game, the build and that every catalog player gets it with no moderator checking it, and **go on only on their
