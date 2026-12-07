@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.6.1
+
+A game that meets its qualification targets goes to review on its own, and a boost waiting for the content check isn't
+polled.
+
+- playgama-publish, the catalog: the Playgama server sends a game that meets its qualification targets to review by
+  itself, unless the developer chose Don't move to catalog on its card in the console. The agent reads that choice as
+  `verdictHandoverOff` in `get_qualification_state` and says which applies; it can't change it. Meeting the targets is
+  not a place in the catalog: moderation decides. Otherwise the developer submits in the console, as before.
+- playgama-publish, qualification traffic: a run with `awaitingScreening: true` starts by itself after the game's
+  content check. The agent tells the developer and doesn't poll it.
+
 ## 1.6.0
 
 Qualification instead of the sandbox, and screenshots and a trailer from the agent.
