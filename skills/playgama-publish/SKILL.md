@@ -175,8 +175,9 @@ the same tools.
   game, the build and that every catalog player gets it with no moderator checking it, and **go on only on their
   explicit yes to this update**. Do not name a trailer or videos in the `updateNote`: an update without moderation does
   not carry them, and an update for them alone changes nothing players see. If the `media` step of `get_launch_steps`
-  still lists `trailer` in `missingMedia`, offer a trailer once, as for a new game: it reaches the catalog with the next
-  submit to moderation, which the developer sends in the console, and only while the game there shows no video.
+  still lists `trailer` in `missingMedia`, offer a trailer once, as for a new game: it appears in the catalog only
+  after a moderator publishes a submit the developer sends in the console after the upload, and only while the game
+  there shows no video.
   `send_playgama_catalog_update` takes the build and a required `updateNote`, written as for qualification, and
   answers a `releaseId`: follow the PLAYGAMA publication with
   that `releaseId` in `get_publications` until it is PUBLISHED. FAILED means players keep the previous build: tell the
