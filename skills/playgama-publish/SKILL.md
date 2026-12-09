@@ -104,8 +104,11 @@ one in its slot.
 
 **Screenshots and a trailer.** After the covers, offer them once: three or more screenshots of real play and a short
 horizontal trailer. They are optional, and the developer may skip them: the `media` step of `get_launch_steps` names
-what is left in `missingMedia` and never holds the path. If they have none, the `playgama-game-video` skill films a
-trailer and takes screenshots from the running game; film only when they ask. For each file:
+what is left in `missingMedia` and never holds the path. The catalog shows the trailer's first 6 seconds without sound
+on the game's card and page, so it opens straight on gameplay that reads without sound: no logo, title or menu first.
+If they have none, the `playgama-game-video` skill films such a clip with its `scripts/film.mjs` and takes screenshots
+from the running game; its trailer format opens on a 3-second logo, so not that one. Film only when they ask. For
+each file:
 `start_media_upload` with its kind (`screenshot`, `trailer` or `video`), PUT the file, `confirm_media_upload`. The
 catalog takes screenshots carried by an update or submit sent after the upload: its publication adds to the end of
 the game's gallery the ones whose delivery the console has not confirmed yet. The trailer reaches the catalog only with
