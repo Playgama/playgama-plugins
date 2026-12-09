@@ -22,7 +22,7 @@ site's code carries it, so Playgama knows whose ads these are. A user may have s
 | `switch_site_integration` | Moves a site to the other integration |
 | `remove_site` | Removes a site, never the account's last one |
 | `check_ads_txt` | Fetches a site's ads.txt now and compares it with the expected lines |
-| `set_cmp_source` | Says who shows the consent banner on an Ad SDK site: `playgama` or `partner` |
+| `set_cmp_source` | Says who shows the consent banner on an Ad SDK site of a `stage` 3 account: `playgama` or `partner` |
 | `set_ad_refresh` | Replaces the banner refresh map of an account with an Ad SDK site |
 | `create_ad_unit`, `update_ad_unit`, `delete_ad_unit` | Manage the ad units of an account with a Prebid site |
 
@@ -37,7 +37,7 @@ user first. The tool descriptions and their input schemas are the authority on f
 | What runs on the site | Playgama's script | the site's own Prebid.js with the `playgama` bidder |
 | Fits | a site with no ad stack of its own | a site that already runs Prebid.js |
 | Ad units | placements are set up on Playgama's side; the ad unit tools are refused | you create them with `create_ad_unit` |
-| Banner refresh, consent banner | `set_ad_refresh`, `set_cmp_source` | the site's own; both tools are refused |
+| Banner refresh, consent banner | `set_ad_refresh`; `set_cmp_source` at `stage` 3 | the site's own; both tools are refused |
 | The CLID goes | into the SDK script's URL | into the bid's `publisherId` |
 
 Each site has one integration; an account can hold sites of both. Look at the project first, say which one fits and
@@ -100,8 +100,10 @@ sign in, add the site, put the real ids in, publish ads.txt.
      alike.
 6. **Wire the ads in**, from the live docs, in the project's own style.
    - *Ad SDK:* the script with the account's CLID, one initialization, then the requests. Follow
-     [references/placements.md](references/placements.md) for where each format goes. If the site already runs a
-     consent platform, `set_cmp_source` with `partner`, so Playgama shows no second banner.
+     [references/placements.md](references/placements.md) for where each format goes. Playgama shows a consent
+     banner only for an account at `stage` 3. There, if the site already runs a consent platform,
+     `set_cmp_source` with `partner`, so Playgama shows no second banner. Below `stage` 3 the site's own consent
+     platform is the only one: its sites report no `cmp_source` and `set_cmp_source` is refused.
    - *Prebid.js:* add the `playgama` bid to each ad unit of the page, with the CLID as `publisherId` and the unit's id
      as `adUnitId`, the way the site's other bidders are added. Apply the bidder page's consent and storage notes to
      the site's Prebid config. Leave the other bidders, the price settings and the ad server calls as they are.

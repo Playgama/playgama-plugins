@@ -29,7 +29,7 @@ The server's tools:
 | `create_ad_unit` | Creates an ad unit for a Prebid.js site | adds |
 | `switch_site_integration` | Moves a site between the Ad SDK and Prebid.js | replaces |
 | `remove_site` | Removes a site, never the last one | removes |
-| `set_cmp_source` | Who shows the consent banner on an Ad SDK site | replaces |
+| `set_cmp_source` | Who shows the consent banner on an Ad SDK site of a Level 3 account | replaces |
 | `set_ad_refresh` | How often the banners of your Ad SDK sites refresh | replaces |
 | `update_ad_unit`, `delete_ad_unit` | Edit or delete an ad unit of a Prebid.js site | replaces, removes |
 
