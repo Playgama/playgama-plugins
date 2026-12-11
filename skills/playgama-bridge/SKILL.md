@@ -23,9 +23,8 @@ The SDK changes between releases, and its API moved a lot from v1 to v2. Read th
   tabs were kept. Start with the `api` page: its Required steps are mandatory in every game. `get_game_checklist`
   answers the numbered game requirements the whole game must meet, and `get_game_guides` the recommendations
   (layout, controls, sound, saving, monetization, performance).
-- **Without it:** `https://wiki.playgama.com/playgama/bridge-sdk.md` is the whole SDK in one file for agents, and
-  `https://wiki.playgama.com/playgama/llms.txt` indexes every page. Adding `.md` to any wiki page's URL gives its
-  Markdown.
+- **Without it:** ask the developer to connect it (it comes with this plugin) and sign in. Don't integrate the SDK
+  from memory.
 
 **Before you tell the developer Bridge can't do something,** read its page: what you remember of the SDK may be out of
 date. If it really can't, propose the workaround, and in the same message tell the developer in one line that you're
@@ -39,9 +38,9 @@ send that report again; if they say not to send reports, send none. Either way, 
    pixi.js, playcanvas), `ProjectSettings/` for Unity, `project.godot`, a `.c3p` for Construct, and so on. Search the
    code for `playgama-bridge`, `@playgama/bridge` and `bridge.initialize` to see whether Bridge is in and which version.
    A v1 integration (a `/v1/` CDN path) follows the `migration-v1-to-v2` page.
-2. **Install it for that engine** from the `setup` page. For plain JS the CDN is the recommended way:
-   `<script src="https://bridge.playgama.com/v2/stable/playgama-bridge.js"></script>` as the first script in the
-   `<head>` of `index.html`, loaded normally (not `async`, not added later from code), before anything of the game. npm (`@playgama/bridge`, with its Vite plugin) is for builds that must be self-contained.
+2. **Add it for that engine** as the `setup` page says. For plain JS that is the page's script tag for Playgama's CDN,
+   as the first script in the `<head>` of `index.html`, loaded normally (not `async`, not added later from code),
+   before anything of the game. The package with its Vite plugin is for builds that must be self-contained.
    Either way, `playgama-bridge-config.json` sits beside `index.html` (page `config`).
 3. **Initialize it and wait.** In plain JS, `bridge.initialize()` returns a promise: call no other `bridge.*` method
    before it resolves, and start loading the game's engine and assets only after it. Engine packages and their
@@ -50,13 +49,13 @@ send that report again; if they say not to send reports, send none. Either way, 
    checks on top of them):
    - read `platform.language` once after initialization and use it to pick the game's language; English is the
      default and the fallback;
-   - save and load progress through Storage only — never `localStorage`, IndexedDB, cookies or an engine's own save
+   - save and load progress through Storage only - never `localStorage`, IndexedDB, cookies or an engine's own save
      system such as `PlayerPrefs`; read every key in one call at startup and restore the state before gameplay, and
      write only when meaningful progress changes, all changed keys in one call;
    - on start, mute the game if `platform.isAudioEnabled` is false, and listen to `AUDIO_STATE_CHANGED` and
      `PAUSE_STATE_CHANGED` to mute and pause it when the platform asks;
    - send `platform.sendMessage('game_ready')` once the player can actually play, never while a loading screen shows;
-   - call `showInterstitial()` at every natural pause (a level's end, game over) with no timers of the game's own —
+   - call `showInterstitial()` at every natural pause (a level's end, game over) with no timers of the game's own -
      Bridge decides when an ad shows; give a rewarded ad's reward only in the `rewarded` state;
    - hide what the platform does not support: rewarded buttons, the shop, the leaderboard, sign-in and links out when
      their Bridge flags say so.
@@ -74,7 +73,7 @@ send that report again; if they say not to send reports, send none. Either way, 
 - **Progress kept in localStorage.** It works locally, but the requirements allow only Bridge Storage for progress
   (requirement 3.2.1), so move every save there.
 - **The game loading before Bridge.** Load the SDK script first and wait for initialization before the game loads its
-  engine and assets — on a slow connection the other order is plain to see.
+  engine and assets - on a slow connection the other order is plain to see.
 - **`game_ready` too early.** Platforms hide their own loading screen and start their analytics on it, so sent while
   the game is still loading it tells them the player can play when they can't.
 

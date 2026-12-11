@@ -1,7 +1,7 @@
-# macOS folder settings
+# macOS folder files
 .DS_Store
 
-# made when you install a skill's dependencies inside the repository
+# dependencies
 node_modules/
 
 # built packages
