@@ -100,10 +100,8 @@ sign in, add the site, put the real ids in, publish ads.txt.
      alike.
 6. **Wire the ads in**, from the live docs, in the project's own style.
    - *Ad SDK:* the script at the site's `sdk_script_url` from `get_ad_account`, one initialization, then the
-     requests. The URL carries the CLID and the current SDK version. A site on an older version moves to it; one that
-     loads `/ads/<name>.v0.2.js` (or `.v0.1.js`) adds `&config_id=<name>` to the URL to keep its ad config. Follow
-     [references/placements.md](references/placements.md) for where each format goes. Playgama shows a consent
-     banner only for an account at `stage` 3. There, if the site already runs a consent platform,
+     requests. Follow [references/placements.md](references/placements.md) for where each format goes. Playgama
+     shows a consent banner only for an account at `stage` 3. There, if the site already runs a consent platform,
      `set_cmp_source` with `partner`, so Playgama shows no second banner. Below `stage` 3 the site's own consent
      platform is the only one: its sites report no `cmp_source` and `set_cmp_source` is refused.
    - *Prebid.js:* add the `playgama` bid to each ad unit of the page, with the CLID as `publisherId` and the unit's id
