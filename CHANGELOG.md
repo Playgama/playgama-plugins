@@ -7,8 +7,8 @@ same things in words:
 
 - playgama-publish names no commands: the agent packs the zip, serves the build for the QA Tool and uploads with the
   tools the machine already has, from the same rules. It names no addresses either.
-- playgama-bridge points to the SDK's pages through the Playgama MCP server only, and describes adding the SDK script
-  in words.
+- playgama-bridge points to the SDK's pages through the Playgama MCP server only, and leaves how the SDK comes into
+  a game to the SDK's own getting-started page.
 - The plugin's description covers Claude only, with no commands. What other coding agents read is left out of this
   edition; the main branch keeps it.
 

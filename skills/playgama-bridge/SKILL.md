@@ -36,13 +36,11 @@ send that report again; if they say not to send reports, send none. Either way, 
 
 1. **Find the engine and what's there already.** Look at the project: the libraries it uses (phaser, three,
    pixi.js, playcanvas), `ProjectSettings/` for Unity, `project.godot`, a `.c3p` for Construct, and so on. Search the
-   code for `playgama-bridge`, `@playgama/bridge` and `bridge.initialize` to see whether Bridge is in and which version.
-   A v1 integration (a v1 script path) follows the `migration-v1-to-v2` page.
-2. **Put Bridge in the game** the way the SDK's page for getting started shows for that engine (the index names the
-   page). For plain JS that is the page's script tag, as the first script in the `<head>` of `index.html`, loaded
-   normally (not `async`, not added later from code), before anything of the game. A build that must be
-   self-contained carries the SDK inside it, as that page shows.
-   Either way, `playgama-bridge-config.json` sits beside `index.html` (page `config`).
+   code for Bridge and its initialize call to see whether Bridge is in and which version. A v1 integration follows
+   the `migration-v1-to-v2` page.
+2. **Bring Bridge into the game** exactly as the SDK's getting-started page shows for that engine (the index names
+   the page). In plain JS Bridge comes before anything of the game, never loaded late or from the game's own code.
+   Its config file, from the `config` page, sits beside the game's start page.
 3. **Initialize it and wait.** In plain JS, `bridge.initialize()` returns a promise: call no other `bridge.*` method
    before it resolves, and start loading the game's engine and assets only after it. The engines' Bridge
    integrations and their templates do this for you.
@@ -60,7 +58,7 @@ send that report again; if they say not to send reports, send none. Either way, 
      Bridge decides when an ad shows; give a rewarded ad's reward only in the `rewarded` state;
    - hide what the platform does not support: rewarded buttons, the shop, the leaderboard, sign-in and links out when
      their Bridge flags say so.
-5. **Try it.** Serve the build and open the QA Tool with `get_local_game_qa_tool_link`: it runs the game in the
+5. **Try it.** Open the QA Tool with `get_local_game_qa_tool_link`: it runs the game in the
    Bridge harness, where ads, pause and saves can be tried. After an upload, `get_archive_status` should answer
    `bridgeSdk: FOUND` with `analysis.bridgeVersion` 2.2.0 or newer. If it says NOT_FOUND, `get_archive_qa_tool_link`
    with `mode: certification` shows why Bridge didn't start.
@@ -73,8 +71,8 @@ send that report again; if they say not to send reports, send none. Either way, 
   (`analytics.send`, Bridge 2.3.0 or newer).
 - **Progress kept in localStorage.** It works locally, but the requirements allow only Bridge Storage for progress
   (requirement 3.2.1), so move every save there.
-- **The game loading before Bridge.** Load the SDK script first and wait for initialization before the game loads its
-  engine and assets - on a slow connection the other order is plain to see.
+- **The game loading before Bridge.** Bridge comes first, and the game waits for its initialization before it loads
+  its engine and assets - on a slow connection the other order is plain to see.
 - **`game_ready` too early.** Platforms hide their own loading screen and start their analytics on it, so sent while
   the game is still loading it tells them the player can play when they can't.
 
