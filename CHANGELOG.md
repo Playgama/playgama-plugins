@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.7.0
+
+The agent tells Playgama what Playgama lacks, with the Playgama MCP server's new `report_feedback` (server 1.14.0).
+
+- playgama-bridge: before telling the developer that Bridge can't do something, the agent reads the SDK's page, since
+  what it remembers of the SDK may be out of date. If Bridge really can't, it proposes the workaround and, in the same
+  message, tells the developer in one line that it is sending Playgama feedback about the gap, and why.
+- playgama-publish: the same when Playgama has no way to do a step, gets it wrong or makes it needlessly hard, and the
+  agent works around it or can't finish. Not for a step only a human takes by design, such as submitting to
+  moderation, nor for the developer's code or other services.
+- Either skill sends the report right away, without waiting for a reply, and only if the server offers
+  `report_feedback`. If the developer declines, the agent doesn't send that report again; if they say not to send
+  reports, it sends none. Either way it carries on with the task.
+
 ## 1.6.1
 
 A game that meets its qualification targets goes to review on its own, and a boost waiting for the content check isn't
