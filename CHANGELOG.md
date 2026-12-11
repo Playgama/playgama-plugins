@@ -2,6 +2,16 @@
 
 ## 1.7.0, the Claude directory edition
 
+The directory's text check refused 1.6.1 for commands and web addresses in the plugin's files. This edition says the
+same things in words:
+
+- playgama-publish names no commands: the agent packs the zip, serves the build for the QA Tool and uploads with the
+  tools the machine already has, from the same rules. It names no addresses either.
+- playgama-bridge points to the SDK's pages through the Playgama MCP server only, and describes adding the SDK script
+  in words.
+- The README covers Claude only, with no commands. The manifests for other coding agents are left out of this edition;
+  the main branch keeps them.
+
 1.7.0 as on the main branch: the change touches neither the scripts nor playgama-game-video, which this edition leaves
 out. The agent tells Playgama what Playgama lacks, with the Playgama MCP server's new `report_feedback` (server
 1.14.0).
@@ -64,140 +74,7 @@ scripts. This edition is 1.5.1 without them:
 - The video skill, playgama-game-video, isn't in it: it is made of scripts. It stays in the main branch and in
   Playgama/gamedev-skills.
 
-## 1.5.1
+## Earlier versions
 
-No `.mcp.json` any more: Antigravity's strict check flags that file, and its plugin directory takes no warnings.
-
-- Claude Code reads the Playgama MCP server from its manifest (`mcpServers`), Codex from `codex-mcp.json` (its manifest
-  names it) and Antigravity from `mcp_config.json`. The server, its address and its name `playgama` are the same in all
-  three.
-
-## 1.5.0
-
-Google Antigravity.
-
-- The plugin installs in Antigravity with its own manifest (name, logo, suggested prompts) and `mcp_config.json`, the
-  file Antigravity reads the Playgama MCP server from. Claude Code and Codex keep reading `.mcp.json`.
-- In Antigravity the plugin is named `playgama`. Antigravity names a tool `mcp_<plugin>_<server>_<tool>` and drops any
-  name longer than 64 characters: under `playgama-developer-cabinet` it dropped six of the 37 tools, the game analytics
-  among them. Claude Code, Codex and OpenAI keep `playgama-developer-cabinet`.
-- Antigravity gets its own copy of the logo, with the transparent margin it asks for.
-- Signing in from Antigravity works since the Playgama server accepts its callback (2026-11-06). The README and
-  playgama-publish say how to sign in there, and which `agent` and `model` Antigravity with Gemini Flash is.
-
-## 1.4.7
-
-From Anthropic's Software Directory Policy, which doesn't let software extract data from Claude's chat history (1.G).
-
-- The video skill no longer sends the agent to read its stored chats. It asks the developer for the prompts and moments
-  they want to show.
-
-## 1.4.6
-
-From the portal's expanded report on 1.4.5.
-
-- The video skill's Windows draft voice sets its three variables one by one instead of copying the whole environment for
-  its script.
-- `precheck.mjs` no longer spells the wiki's address, and its search for Bridge storage calls no longer reads like a shell
-  pipe.
-- The maintainers' tools (the OpenAI build and the rename script) left this repository. They named the manifest, which
-  names the listing's icon, and the portal held the plugin for that chain.
-- The video skill's `.gitignore` no longer mentions voice keys.
-
-## 1.4.5
-
-From the checks in Anthropic's submission portal, and the skill changes merged since 1.4.4.
-
-- The video skill here no longer calls paid text-to-speech services or reads their keys: the directory holds any version
-  that reads a credential from the user's machine. It makes a free draft voice with the system's own speech and lays
-  out any takes saved under its names, such as the developer's recordings. The same skill in Playgama/gamedev-skills
-  still calls those services.
-- The video template's placeholder fonts are no longer in the plugin. `new-video.mjs` downloads them from jsDelivr with
-  GSAP, each at an exact version and checked by hash.
-- `new-video.mjs` no longer installs puppeteer and `doctor.mjs` no longer runs HyperFrames' own check. Both print the
-  command instead, so nothing is downloaded and run without the developer seeing it. Every printed command pins its
-  version.
-- The Windows draft voice is a readable script in the skill, `draft-voice.ps1`, instead of a command built in code. It
-  needs PowerShell to allow local scripts (execution policy RemoteSigned).
-- playgama-publish describes the upload and the puppeteer install in words instead of command lines.
-- The video skill's README shows its logo with Markdown image syntax, and its templates name no bundled picture.
-- playgama-publish and playgama-bridge, from PRs merged after 1.4.4 without a version bump, which this one delivers:
-  publications followed through `get_publications`, categories through `get_game_categories` before the sandbox, updates
-  of a live catalog game through `send_playgama_catalog_update`, one or two public posts for the share bonus, the
-  numbered game requirements, the SDK's required steps and `get_game_guides`.
-
-## 1.4.4
-
-From an audit of the skills against the live Playgama tools.
-
-- playgama-publish follows a sandbox publication the way `publish_sandbox` now describes it: `get_publications`,
-  read after its `retryAfterSeconds`, until PUBLISHED or FAILED, and a FAILED one is told to the developer. It also
-  presents a free traffic boost without a dollar amount, as the traffic tools ask.
-- `serve.mjs` sends a folder asked for without its closing slash on to the slash, so that page's relative paths load.
-
-## 1.4.3
-
-From the checks in Anthropic's submission portal.
-
-- The plugin's listing carries an icon and its links: documentation, support, privacy policy and terms (`icon`,
-  `documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`). The portal had warned that the
-  privacy policy URL was missing.
-- playgama-publish serves the build for the QA Tool with its own `scripts/serve.mjs` instead of a package it downloaded
-  and ran. It serves on 127.0.0.1 only, moves to the next port when one is busy, sends
-  pre-compressed `.br` and `.gz` files with their encoding, and `--isolate` adds the cross-origin isolation headers
-  that a threaded export needs.
-- TRADEMARKS.md and NOTICE describe the logo files, the sting and the fonts in words instead of file paths, and the
-  Codex manifest no longer points at the logo picture. The portal held the plugin for files that name a bundled
-  picture or font.
-- The video skill's Windows draft voice creates its speech synthesizer with `::new()`.
-
-## 1.4.2
-
-- Codex now reads the plugin from its own manifest format, in the `.codex-plugin` folder, instead of the Agent Plugins
-  manifest at the root. For a plugin in the Agent Plugins format, Codex shows only as many MCP
-  tools as fit in 8,000 bytes each and 64,000 bytes in all. Playgama's 33 tools take about 227,000, so Codex hid five
-  of them: `update_application_form`, `start_cover_upload`, `start_sandbox_traffic`, `replace_in_app_products` and
-  `update_leaderboard`. Without the form and the covers a game couldn't reach its sandbox. In its own format Codex
-  shows all 33.
-
-## 1.4.1
-
-From a full test run, in which an agent with only this plugin made a game, uploaded it and published its sandbox.
-
-- playgama-publish names the fixed values `create_application` takes: `js` for a game without an engine,
-  `claude-code` and `claude-opus`, and `modelId`. The test's first call failed on a free-text engine.
-- It says that `get_launch_steps` answers once the game exists, so the game is found or created first.
-- `covers.mjs --title-at top` puts the title at the top, off the player when the action sits at the bottom.
-- The skill says where to run `covers.mjs`: in the folder where puppeteer is installed, with `CHROME` set for
-  puppeteer-core. It also says `--font` is only for a game with a font of its own.
-- playgama-bridge spells the engine the way `get_bridge_sdk_docs` does (`Plain JS`). The tool ignores an unknown name
-  without an error.
-
-## 1.4.0
-
-Named and described like Playgama's plugin in OpenAI's directory, so both catalogs show "Playgama for Developers"
-and the plugin has one name everywhere: `playgama-developer-cabinet` in Claude Code, ChatGPT and Codex alike. That
-name is the OpenAI plugin's id, which a new version can't change. Its MCP server is called `playgama`, as in the OpenAI
-plugin; this folder's marketplace is `playgama-plugins`. The texts say developer console, the English word for the
-cabinet. The version follows the OpenAI plugin, whose 1.4.0 adds these same three skills. The README opens with the
-listing's own words.
-
-## 0.1.1: test build
-
-- The video skill's sting preview is an animated WebP picture instead of an MP4, and its bundled pictures are named
-  in plain text, as the plugin directories ask.
-- playgama-publish no longer depends on the MCP server's name: the OpenAI plugin calls it `playgama`.
-- A maintainers' tool builds the next version of Playgama's OpenAI plugin from its live ZIP plus these skills.
-- The README says how to keep the plugin updated in Claude Code.
-
-## 0.1.0: test build
-
-The first build of Playgama's plugin for AI coding agents, under placeholder names.
-
-- Connects the Playgama MCP server (`playgama-developer-console`) in Claude Code (`.mcp.json`) and in clients that
-  read the Agent Plugins format, Codex among them.
-- `playgama-publish`: the way from a project to a playable sandbox link, with three scripts: `precheck.mjs` checks a
-  build against the game checklist, `pack.mjs` makes the zip and prints its exact size, `covers.mjs` renders the three
-  covers from screenshots of the game.
-- `playgama-bridge`: integrating the Bridge SDK in any engine from the live documentation.
-- `playgama-game-video`: the video skill as released in Playgama/gamedev-skills 1.1.0.
+1.5.1 and earlier shipped the scripts and the video skill, which this edition leaves out. Their changes are in the
+changelog on the main branch.

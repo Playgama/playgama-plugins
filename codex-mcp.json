@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "playgama": {
-      "type": "http",
-      "url": "https://developer.playgama.com/api/mcp"
-    }
-  }
-}
