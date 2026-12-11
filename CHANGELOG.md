@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.7.1, the Claude directory edition
+
+The directory's text check refused 1.7.0 again, for addresses and for a step it read as an install step. Nothing the
+skills do changes:
+
+- No text in this edition names another of its files or a field of its description any more, and the description keeps
+  only the plugin's home page, its privacy policy and the Playgama MCP server.
+- playgama-bridge no longer spells out how the SDK comes into a game: the agent follows the SDK's getting-started page
+  for the game's engine, read through the Playgama MCP server.
+
 ## 1.7.0, the Claude directory edition
 
 The directory's text check refused 1.6.1 for commands and web addresses in the plugin's files. This edition says the
