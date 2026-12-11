@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- playgama-publish: a content check that didn't pass (`contentCheck: LOAD_FAILED` in `get_qualification_state`, a
+  reviewer couldn't get to gameplay in the live build) — the agent checks the build in the QA Tool, helps fix it and
+  publishes a new one; a boost waiting for the check waits for that build. Needs the server with `contentCheck`.
+
 ## 1.7.0
 
 The agent tells Playgama what Playgama lacks, with the Playgama MCP server's new `report_feedback` (server 1.14.0).
