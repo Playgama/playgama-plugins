@@ -18,7 +18,7 @@ The SDK changes between releases, and its API moved a lot from v1 to v2. Read th
 
 - **With the Playgama MCP server connected:** `get_bridge_sdk_docs` without a page answers the index (pages marked
   `required` are the mandatory ones). With `page` and `engine` it answers one page cut to that engine's code, for
-  example `page: "setup", engine: "Unity"`. Spell `engine` the way the tool's description does (plain JavaScript is
+  example `page: "api", engine: "Unity"`. Spell `engine` the way the tool's description does (plain JavaScript is
   `Plain JS`): a name that matches no tab is ignored without an error, and `engineFilter` in the answer shows which
   tabs were kept. Start with the `api` page: its Required steps are mandatory in every game. `get_game_checklist`
   answers the numbered game requirements the whole game must meet, and `get_game_guides` the recommendations
@@ -34,17 +34,18 @@ send that report again; if they say not to send reports, send none. Either way, 
 
 ## Steps
 
-1. **Find the engine and what's there already.** Look at the project: `package.json` dependencies (phaser, three,
+1. **Find the engine and what's there already.** Look at the project: the libraries it uses (phaser, three,
    pixi.js, playcanvas), `ProjectSettings/` for Unity, `project.godot`, a `.c3p` for Construct, and so on. Search the
    code for `playgama-bridge`, `@playgama/bridge` and `bridge.initialize` to see whether Bridge is in and which version.
-   A v1 integration (a `/v1/` CDN path) follows the `migration-v1-to-v2` page.
-2. **Add it for that engine** as the `setup` page says. For plain JS that is the page's script tag for Playgama's CDN,
-   as the first script in the `<head>` of `index.html`, loaded normally (not `async`, not added later from code),
-   before anything of the game. The package with its Vite plugin is for builds that must be self-contained.
+   A v1 integration (a v1 script path) follows the `migration-v1-to-v2` page.
+2. **Put Bridge in the game** the way the SDK's page for getting started shows for that engine (the index names the
+   page). For plain JS that is the page's script tag, as the first script in the `<head>` of `index.html`, loaded
+   normally (not `async`, not added later from code), before anything of the game. A build that must be
+   self-contained carries the SDK inside it, as that page shows.
    Either way, `playgama-bridge-config.json` sits beside `index.html` (page `config`).
 3. **Initialize it and wait.** In plain JS, `bridge.initialize()` returns a promise: call no other `bridge.*` method
-   before it resolves, and start loading the game's engine and assets only after it. Engine packages and their
-   templates do this for you.
+   before it resolves, and start loading the game's engine and assets only after it. The engines' Bridge
+   integrations and their templates do this for you.
 4. **Do the required steps** (the `api` page; the game requirements from `get_game_checklist` say what moderation
    checks on top of them):
    - read `platform.language` once after initialization and use it to pick the game's language; English is the
@@ -66,7 +67,7 @@ send that report again; if they say not to send reports, send none. Either way, 
 
 ## What trips games up
 
-- **Anything loaded from outside the build.** Only Bridge itself may come from the Playgama CDN (requirement 1.2.5):
+- **Anything loaded from outside the build.** Only Bridge itself may come from Playgama's servers (requirement 1.2.5):
   fonts, libraries and pictures ship inside the build.
 - **Analytics.** No GA4 or similar (requirement 1.2.4); game events go through Bridge's analytics module
   (`analytics.send`, Bridge 2.3.0 or newer).

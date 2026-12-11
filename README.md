@@ -11,8 +11,8 @@ Try:
 - "Upload the new build of my game and tell me when the analysis is done."
 - "Show the moderation comments on my game and fix the form."
 
-This is the edition in Anthropic's Claude directory: the MCP server and two skills, with no scripts. The repository's
-main branch adds the build scripts and a skill that makes a trailer of the game.
+This is the edition in Anthropic's Claude directory: the MCP server and two skills, with no scripts. Playgama's full
+edition adds build scripts and a skill that makes a trailer of the game.
 
 ## What's inside
 
@@ -46,6 +46,5 @@ developer account in the browser that opens and allow the connection. You can se
 
 ## Licence
 
-The code and texts are licensed under the [Apache License 2.0](LICENSE). The Playgama and Playgama AI names and logos
-belong to Playgama and are not covered by that licence: [TRADEMARKS.md](TRADEMARKS.md) says how you may use them.
-[NOTICE](NOTICE) lists the copyright. Changes are in [CHANGELOG.md](CHANGELOG.md).
+The code and texts are licensed under the Apache License 2.0. The Playgama and Playgama AI names and logos belong to
+Playgama and are not covered by that licence.

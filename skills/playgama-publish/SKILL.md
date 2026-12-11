@@ -43,7 +43,7 @@ takes Bridge 2.2.0 or newer. If the game doesn't have it, or has v1, use the `pl
 3. Check what the files can show, and fix what fails before packing:
    - `index.html` at the root of the folder, and every file and folder name in Latin letters;
    - 300 MB at most;
-   - the Playgama Bridge SDK in the build, 2.2.0 or newer (the v2 script from Playgama's CDN or a local copy of
+   - the Playgama Bridge SDK in the build, 2.2.0 or newer (the v2 script from Playgama's servers or a local copy of
      the Bridge script; v1 is refused), with `playgama-bridge-config.json` beside `index.html`;
    - nothing loaded from outside the build but the Bridge, and no outside analytics (Google Analytics or Tag Manager,
      the Facebook pixel, Yandex Metrica, Segment, Amplitude, Mixpanel, Hotjar): events go through Bridge analytics. A
@@ -114,7 +114,7 @@ video; other videos stay in the console.
 ## 6. The form
 
 `update_application_form` saves only the fields you send; lists (devices, languages, excluded platforms) are replaced
-whole. Write the texts from what the project really is: its code, README and controls. Everything in English.
+whole. Write the texts from what the project really is: its code, its notes and its controls. Everything in English.
 
 - `description`: the idea, the genre, what makes it different. 100 characters or more.
 - `howToPlayText`: the goal, how to win, the controls on desktop and on touch. 100 characters or more.

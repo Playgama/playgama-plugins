@@ -9,8 +9,8 @@ same things in words:
   tools the machine already has, from the same rules. It names no addresses either.
 - playgama-bridge points to the SDK's pages through the Playgama MCP server only, and describes adding the SDK script
   in words.
-- The README covers Claude only, with no commands. The manifests for other coding agents are left out of this edition;
-  the main branch keeps them.
+- The plugin's description covers Claude only, with no commands. What other coding agents read is left out of this
+  edition; the main branch keeps it.
 
 1.7.0 as on the main branch: the change touches neither the scripts nor playgama-game-video, which this edition leaves
 out. The agent tells Playgama what Playgama lacks, with the Playgama MCP server's new `report_feedback` (server
@@ -51,7 +51,7 @@ sandbox, and screenshots and a trailer from the agent.
   for qualification". The server still accepts the former names; if a client still lists them, the skill says they are
   the same tools.
 - playgama-bridge: publishing for qualification takes Bridge 2.2.0 or newer. The catalog descriptions for Claude Code and
-  Codex and the README say qualification instead of the sandbox.
+  Codex and the plugin's description say qualification instead of the sandbox.
 - playgama-publish offers screenshots and a short horizontal trailer after the covers: the launch path has an optional
   media step, and each file goes through `start_media_upload`, an upload and `confirm_media_upload`. The developer may
   skip them, and the step never holds the path. With no video skill in this edition, the agent takes the screenshots
@@ -59,9 +59,8 @@ sandbox, and screenshots and a trailer from the agent.
 - Screenshots reach the catalog with an update or a submit sent after their upload, each once, at the end of the game's
   gallery. The trailer reaches it only with a submit that a moderator publishes, up to 100 MiB, and only while the
   catalog game shows no video.
-- One picture is left in this edition: the listing icon, in the place the directory reads it from by default, with no
-  `icon` field. The directory refused 1.6.0 for "images or fonts that can't be checked", and the Antigravity logo isn't
-  needed here. The main branch keeps both pictures as they were.
+- One picture is left in this edition: the listing icon, in the place the directory reads it from by default. The
+  directory refused 1.6.0 for "images or fonts that can't be checked". The main branch keeps both pictures as they were.
 
 ## 1.5.1, the Claude directory edition
 
