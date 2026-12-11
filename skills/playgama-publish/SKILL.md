@@ -160,6 +160,9 @@ the same tools.
   posts that the developer has actually published: ask for their links and never make one up. A campaign can't be
   undone, so **ask before `start_qualification_traffic`**, then follow its run until it leaves PENDING. A run with
   `awaitingScreening: true` starts by itself after the game's content check: tell the developer and don't poll it.
+  If `get_qualification_state` shows `contentCheck: LOAD_FAILED`, a reviewer couldn't get to gameplay in the live
+  build: the boost waits for a new build. Check the build with `get_archive_qa_tool_link`, help fix it, then upload
+  and publish a new one; publishing the same build again doesn't help.
   Present a free boost without a dollar amount. Paid traffic is the developer's, in the console.
 
 ## 9. Afterwards
