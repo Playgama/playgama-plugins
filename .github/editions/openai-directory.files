@@ -1,0 +1,13 @@
+assets/composer-icon.png
+assets/logo.png
+mcp.json
+plugin.json
+skills/playgama-bridge/SKILL.md
+skills/playgama-publish/SKILL.md
+skills/playgama-publish/references/catalog-update.md
+skills/playgama-publish/references/covers.md
+skills/playgama-publish/references/form.md
+skills/playgama-publish/scripts/covers.mjs
+skills/playgama-publish/scripts/pack.mjs
+skills/playgama-publish/scripts/precheck.mjs
+skills/playgama-publish/scripts/serve.mjs

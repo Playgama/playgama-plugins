@@ -1,0 +1,11 @@
+.claude-plugin/icon.png
+.claude-plugin/marketplace.json
+.claude-plugin/plugin.json
+.gitignore
+CHANGELOG.md
+LICENSE
+NOTICE
+README.md
+TRADEMARKS.md
+skills/playgama-bridge/SKILL.md
+skills/playgama-publish/SKILL.md
