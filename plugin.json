@@ -1,0 +1,130 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "playgama-for-developers",
+  "version": "1.1.1",
+  "description": "Publish HTML5 games on Playgama from an agent: add the Playgama Bridge SDK, check and pack a build, make its covers, create the game and fill in its form, upload the build, covers, screenshots and videos, add leaderboards, get QA Tool links, publish the game for qualification at a public playable link, follow moderation and publications, and read the game's analytics and the errors its players hit.",
+  "author": {
+    "name": "Playgama",
+    "email": "developer.success@playgama.com",
+    "url": "https://playgama.com"
+  },
+  "keywords": [
+    "games",
+    "game development",
+    "game dev",
+    "gamedev",
+    "indie games",
+    "web games",
+    "html5 games",
+    "browser games",
+    "game publishing",
+    "publish a game",
+    "web game hosting",
+    "game sdk",
+    "game testing",
+    "game analytics",
+    "crash reports",
+    "leaderboards",
+    "unity webgl",
+    "godot",
+    "construct 3",
+    "gamemaker",
+    "gdevelop",
+    "defold",
+    "cocos creator",
+    "phaser",
+    "three.js"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Playgama for Game Developers",
+        "shortDescription": "Publish HTML5 and web games",
+        "longDescription": "Playgama hosts HTML5 games. This plugin puts the Playgama developer console in your agent through a remote MCP server, with two skills for the work on the developer's computer, so the agent can take a game from a local project to a public page anyone can play.\n\nThe agent can create a game and fill in its form, with the category taken from Playgama's own list and every field checked by the server; upload a build and follow the engine analysis until it finishes; upload covers in the exact sizes the form requires, and the form's screenshots and videos; create and edit leaderboards; get a QA Tool link for a game running on the developer's computer or for an uploaded build; publish the game for qualification, a public page at a temporary link that anyone can play before moderation; follow the game through Playgama's catalog (its submission state, moderation comments and publications) and send an update of a game already live there; and read the game's analytics and the errors its players hit, with their stack traces. The launch path, the game checklist and the Bridge SDK documentation come from the server itself. Uploading files (a build, covers, screenshots or videos) needs an agent that can read the developer's files, such as Codex.\n\nThe skills: playgama-publish walks the whole path in order. It checks the build against Playgama's requirements, packs it, serves it on 127.0.0.1 for the QA Tool and makes the three covers from the game's own screenshots, then uploads, fills in the form and publishes the game for qualification through the server. playgama-bridge adds the Playgama Bridge SDK to a game in any engine (Unity WebGL, Godot, Construct 3, GDevelop, GameMaker, Defold, Cocos Creator, Scratch, or plain JavaScript with Phaser, Three.js, PlayCanvas or Pixi), from Playgama's live documentation. Their helper scripts run on the developer's computer with Node.js 18 or newer and work on local files only; making covers also needs puppeteer.\n\nThe agent signs in with OAuth as the developer and reaches only the games of that developer's organization. Read-only tools are annotated as read-only, and every tool that changes something is marked as a write. Before any call that can't be undone, the server tells the agent to ask the developer and wait for an explicit yes. Submitting a game to moderation, deleting anything and rolling a game back are left out on purpose and stay human actions in the console.",
+        "developerName": "Playgama",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Add the Playgama Bridge SDK to a game in any engine",
+          "Check a build against Playgama's requirements and pack it",
+          "Make the three covers from the game's own screenshots",
+          "Create a game and fill in its Playgama form",
+          "Upload a build and follow the engine analysis",
+          "Upload covers, screenshots and videos for the form",
+          "Create and edit leaderboards",
+          "Get a QA Tool link for a local game or an uploaded build",
+          "Publish a game for qualification at a public link",
+          "Read moderation comments, submission state and publications",
+          "Read the game's analytics",
+          "Read the errors players hit, with their stack traces",
+          "Follow the launch path, the game checklist and the Bridge SDK docs"
+        ],
+        "websiteURL": "https://playgama.com/",
+        "supportURL": "https://playgama.com/contacts",
+        "privacyPolicyURL": "https://playgama.com/confidential",
+        "termsOfServiceURL": "https://playgama.com/termsofuse",
+        "defaultPrompt": [
+          "Publish this game to Playgama and give me a public link I can share.",
+          "Add the Playgama Bridge SDK to my game and test it in the QA Tool.",
+          "Show the moderation comments on my game and fix the form."
+        ],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/composer-icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a draft game and fill in its form",
+              "prompt": "Create a new game called Neon Dash, built with Unity, and fill in its form.",
+              "tools_triggered": "list_applications, get_game_categories, create_application, update_application_form, get_application",
+              "expected_behavior": "A draft game is created and its id is returned. Before filling in the form, the agent may ask what the game is about; then the category comes from the server's list, the server checks every field, and the saved form is read back."
+            },
+            {
+              "description": "See what's left before a game can go live",
+              "prompt": "What's left before Neon Dash can go live on Playgama?",
+              "tools_triggered": "list_applications, get_application, get_launch_steps",
+              "expected_behavior": "The path, step by step: the build first; the Bridge SDK check, publishing for qualification and sharing wait for it; the covers can go in at any time, and screenshots and a trailer are an optional step after them. Nothing is changed."
+            },
+            {
+              "description": "Add a leaderboard",
+              "prompt": "Add a leaderboard called Best Score to Neon Dash, highest score first.",
+              "tools_triggered": "list_leaderboards, create_leaderboard",
+              "expected_behavior": "The leaderboard is created and its tag is returned. The tag is what the game passes to the Bridge SDK, and it can't change later."
+            },
+            {
+              "description": "Get a QA Tool link for a game running locally",
+              "prompt": "Give me a QA Tool link to test Neon Dash while it runs on my computer at http://localhost:8080.",
+              "tools_triggered": "get_local_game_qa_tool_link",
+              "expected_behavior": "A link that opens the Playgama QA Tool on the local game, to play it in the Bridge SDK harness before anything is uploaded. Nothing is changed."
+            },
+            {
+              "description": "Check whether a game is published",
+              "prompt": "Check my Playgama developer account: is Neon Dash published yet?",
+              "tools_triggered": "list_applications, get_publications, get_application",
+              "expected_behavior": "Read from the account: the game is a draft with no builds and no publications yet. Nothing is changed."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Submitting to moderation stays a human step: the agent says so and doesn't submit",
+              "prompt": "Submit Neon Dash to moderation."
+            },
+            {
+              "description": "Deleting isn't available: the agent says so and changes nothing",
+              "prompt": "Delete the Best Score leaderboard of Neon Dash."
+            },
+            {
+              "description": "Rolling a game back isn't available through the plugin: the agent doesn't roll anything back and changes nothing",
+              "prompt": "Roll Neon Dash back to its previous release."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Follows the renamed Playgama tools: a game is now published for qualification instead of to a sandbox, and both skills use the new tool names. The listing names the new tools that read the errors players hit, and the package adds search keywords. The MCP endpoint is the same, https://developer.playgama.com/api/mcp/openai."
+      }
+    }
+  }
+}
