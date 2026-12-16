@@ -1,28 +1,17 @@
 name: directory editions
 
-# claude-directory and openai-directory are main cut down for Anthropic's and OpenAI's directories. Every day and on
-# every push to main: check both, and keep one issue per edition open while main has commits the edition hasn't
-# merged or its check fails. The editions themselves can't carry this file (neither directory takes it).
+# claude-directory and openai-directory are main cut down for Anthropic's and OpenAI's directories, ported by hand
+# (.github/RELEASING.md). Run by hand from the Actions tab: checks both and lists, in the run's summary, the commits
+# on main each hasn't merged. The editions themselves can't carry this file.
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
-  edition:
-    strategy:
-      fail-fast: false
-      matrix:
-        edition: [claude-directory, openai-directory]
+  editions:
     runs-on: ubuntu-latest
-    env:
-      EDITION: ${{ matrix.edition }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,52 +20,29 @@ jobs:
         with:
           node-version: 22
       - name: claude CLI
-        if: matrix.edition == 'claude-directory'
         run: npm install -g @anthropic-ai/claude-code@2.1.308
-      - name: check the edition, list what main has that it doesn't
-        id: check
+      - name: check both editions, list what main has that they don't
         run: |
-          git worktree add -q --detach "$RUNNER_TEMP/edition" "origin/$EDITION"
-          if python3 -I .github/editions/check.py "$EDITION" "$RUNNER_TEMP/edition" > "$RUNNER_TEMP/check.txt" 2>&1; then
-            echo "ok=1" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=0" >> "$GITHUB_OUTPUT"
-          fi
-          cat "$RUNNER_TEMP/check.txt"
-          git log --no-merges --format='- %h %s' "origin/$EDITION..origin/main" -- . ':!.github' > "$RUNNER_TEMP/unported.txt"
-          cat "$RUNNER_TEMP/unported.txt"
-      - name: open, update or close the edition's issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          OK: ${{ steps.check.outputs.ok }}
-        run: |
-          title="Port main to $EDITION"
-          number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
-            --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
-          if [ -s "$RUNNER_TEMP/unported.txt" ] || [ "$OK" != 1 ]; then
+          ok=1
+          for edition in claude-directory openai-directory; do
+            git worktree add -q --detach "$RUNNER_TEMP/$edition" "origin/$edition"
+            python3 -I .github/editions/check.py "$edition" "$RUNNER_TEMP/$edition" > "$RUNNER_TEMP/check.txt" 2>&1 || ok=0
+            git log --no-merges --format='- %h %s' "origin/$edition..origin/main" -- . ':!.github' > "$RUNNER_TEMP/unported.txt"
             {
-              echo "Updated by the \`directory editions\` workflow. How to port: .github/RELEASING.md."
+              echo "## $edition"
               echo
               if [ -s "$RUNNER_TEMP/unported.txt" ]; then
-                echo "**Commits on main that $EDITION hasn't merged:**"
+                echo "Commits on main it hasn't merged:"
                 echo
                 cat "$RUNNER_TEMP/unported.txt"
-                echo
+              else
+                echo "Has everything main has."
               fi
-              echo "**Check of $EDITION:** $([ "$OK" = 1 ] && echo passes || echo fails)"
               echo
               echo '```'
               cat "$RUNNER_TEMP/check.txt"
               echo '```'
-            } > "$RUNNER_TEMP/body.md"
-            if [ -n "$number" ]; then
-              gh issue edit "$number" --body-file "$RUNNER_TEMP/body.md"
-            else
-              gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
-            fi
-          elif [ -n "$number" ]; then
-            gh issue close "$number" --comment "$EDITION has everything main has, and its check passes."
-          fi
-      - name: fail when the check fails
-        if: steps.check.outputs.ok != '1'
-        run: exit 1
+              echo
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          [ "$ok" = 1 ]

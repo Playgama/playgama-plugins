@@ -5,11 +5,13 @@
     python3 -I .github/editions/check.py openai-directory <a checkout of openai-directory>
 
 Both: the folder holds exactly the files .github/editions/<edition>.files lists, so nothing main added comes along
-unseen. claude-directory: no picture or font path in code in any Markdown file, no web address and no "install" in a
-skill, and `claude plugin validate` passes, plain and with the directory profile (skipped with a warning when the
-claude CLI is missing). openai-directory: pack_openai.py's checks pass (words, limits, manifest, review cases).
+unseen; no file names the playgama-ad plugin, no skill or README names playgama-game-video, and no Markdown link
+points at a file the edition doesn't hold. claude-directory: its marketplace lists only this plugin, no picture or
+font path in code in any Markdown file, no web address and no "install" in a skill, and `claude plugin validate`
+passes, plain and with the directory profile (skipped with a warning when the claude CLI is missing). openai-directory: pack_openai.py's checks pass (words, limits, manifest, review cases).
 Exits 1 on any error.
 """
+import json
 import re
 import shutil
 import subprocess
@@ -22,6 +24,9 @@ EDITIONS = ('claude-directory', 'openai-directory')
 PICTURE = re.compile(r'[\w./-]+\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)\b', re.I)
 ADDRESS = re.compile(r'https?://|www\.', re.I)
 INSTALL = re.compile(r'\binstall', re.I)
+OTHER_PLUGIN = re.compile(r'playgama[- ]ad\b', re.I)
+VIDEO_SKILL = re.compile(r'playgama-game-video', re.I)
+LINK = re.compile(r'\]\(([^)#\s]+)')
 
 if len(sys.argv) != 3 or sys.argv[1] not in EDITIONS:
     sys.exit(__doc__)
@@ -41,6 +46,21 @@ def lines(rel):
     return enumerate((root / rel).read_text(encoding='utf-8').splitlines(), 1)
 
 
+for rel in files:
+    if not rel.endswith(('.md', '.json', '.mjs')):
+        continue
+    for n, line in lines(rel):
+        if OTHER_PLUGIN.search(line):
+            errors.append(f'{rel}:{n}: names the playgama-ad plugin, which no edition carries')
+        if VIDEO_SKILL.search(line) and (rel.startswith('skills/') or rel == 'README.md'):
+            errors.append(f'{rel}:{n}: names playgama-game-video, which no edition carries')
+        if rel.endswith('.md'):
+            for target in LINK.findall(line):
+                if '://' not in target and not target.startswith('mailto:') \
+                        and not (root / rel).parent.joinpath(target).resolve().exists():
+                    errors.append(f'{rel}:{n}: links to {target}, which is not in the edition')
+
+
 if edition == 'claude-directory':
     for rel in files:
         if not rel.endswith('.md'):
@@ -58,6 +78,13 @@ if edition == 'claude-directory':
                     errors.append(f'{rel}:{n}: a web address in a skill')
                 if INSTALL.search(line):
                     errors.append(f'{rel}:{n}: "install" in a skill')
+    try:
+        plugins = json.loads((root / '.claude-plugin/marketplace.json').read_text(encoding='utf-8')).get('plugins', [])
+    except (FileNotFoundError, json.JSONDecodeError) as e:
+        plugins = None
+        errors.append(f'.claude-plugin/marketplace.json: {e}')
+    if plugins is not None and [(x.get('name'), x.get('source')) for x in plugins] != [('playgama-developer-cabinet', './')]:
+        errors.append('.claude-plugin/marketplace.json: must list only playgama-developer-cabinet, source ./')
     claude = shutil.which('claude')
     if not claude:
         warnings.append('the claude CLI is not here: plugin validate skipped')
