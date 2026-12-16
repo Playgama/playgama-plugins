@@ -1,0 +1,48 @@
+name: directory editions
+
+# claude-directory and openai-directory are main cut down for Anthropic's and OpenAI's directories, ported by hand
+# (.github/RELEASING.md). Run by hand from the Actions tab: checks both and lists, in the run's summary, the commits
+# on main each hasn't merged. The editions themselves can't carry this file.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  editions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: claude CLI
+        run: npm install -g @anthropic-ai/claude-code@2.1.308
+      - name: check both editions, list what main has that they don't
+        run: |
+          ok=1
+          for edition in claude-directory openai-directory; do
+            git worktree add -q --detach "$RUNNER_TEMP/$edition" "origin/$edition"
+            python3 -I .github/editions/check.py "$edition" "$RUNNER_TEMP/$edition" > "$RUNNER_TEMP/check.txt" 2>&1 || ok=0
+            git log --no-merges --format='- %h %s' "origin/$edition..origin/main" -- . ':!.github' > "$RUNNER_TEMP/unported.txt"
+            {
+              echo "## $edition"
+              echo
+              if [ -s "$RUNNER_TEMP/unported.txt" ]; then
+                echo "Commits on main it hasn't merged:"
+                echo
+                cat "$RUNNER_TEMP/unported.txt"
+              else
+                echo "Has everything main has."
+              fi
+              echo
+              echo '```'
+              cat "$RUNNER_TEMP/check.txt"
+              echo '```'
+              echo
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          [ "$ok" = 1 ]
