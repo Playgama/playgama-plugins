@@ -134,17 +134,30 @@ Show the developer the texts and the category before the first save, and the oth
 AI classification runs independently of the developer's category selection and is best effort. Do not wait for its
 result before publishing for qualification: a pending or failed classifier must never block publication.
 
+## QA before publication
+
+For qualification and catalog updates, ask whether you should test the selected archive yourself.
+Recommend a full check for a first release or the changed areas for an update. Wait for yes or no.
+On yes, call `get_archive_qa_tool_link` with that `archiveId` and `mode: agent`. Follow the returned
+`instructions` and current `guideUrl`. Report findings and blocked checks only in chat.
+A local run does not verify the uploaded archive. Fix issues within the agreed scope.
+
+After results or an explicit skip, ask separately for permission to publish. Wait for a new yes.
+If the archive changes, repeat both questions. Before handing off a manual submission, also ask
+about QA. Only the developer can submit in the console.
+
 ## 7. Publish for qualification
 
 Publishing for qualification puts the game on Playgama at a temporary link: anyone with the link can play at once,
-before moderation. **Ask the developer before publishing.**
+before moderation.
 
 Before December 2026 these tools were named after the sandbox: `publish_sandbox`, `get_sandbox_state`,
 `get_sandbox_share`, `get_sandbox_traffic`, `start_sandbox_traffic`. If the client still lists the old names, they are
 the same tools.
 
 1. `get_qualification_state` with the `archiveId` says whether `publish_for_qualification` would refuse and why; fix
-   that first.
+   that first. Follow [QA before publication](#qa-before-publication). When asking to publish, name the build
+   and explain who can play it at the temporary link.
 2. `publish_for_qualification`. When this build replaces a live one, send an `updateNote` (its rules are in the tool's
    description). Publication takes a few minutes: follow the PLAYGAMA_SANDBOX publication (the game's page in
    qualification) of `get_publications`,
@@ -174,9 +187,10 @@ the same tools.
   `get_submission_state` says what moderation still needs. The developer submits in the console; you can't, and
   neither can you roll back, delete things or upload other assets.
 - **An update of a game live in the catalog** can skip moderation. `get_submission_state` with the `archiveId` and
-  `reviewType: AUTO` says whether it would be refused and why; fix that first. Then ask the developer once, naming the
-  game, the build and that every catalog player gets it with no moderator checking it, and **go on only on their
-  explicit yes to this update**. Do not name a trailer or videos in the `updateNote`: an update without moderation does
+  `reviewType: AUTO` says whether it would be refused and why. Fix that first, then follow
+  [QA before publication](#qa-before-publication). After results or an explicit skip, ask for publication approval
+  once. Name the game and build, and explain that all catalog players receive the update without moderation.
+  **Proceed only on an explicit yes to this update.** Do not name a trailer or videos in the `updateNote`: an update without moderation does
   not carry them, and an update for them alone changes nothing players see. `send_playgama_catalog_update` takes the build and a
   required `updateNote`, written as for qualification, and answers a `releaseId`: follow the PLAYGAMA publication with
   that `releaseId` in `get_publications` until it is PUBLISHED. FAILED means players keep the previous build: tell the
