@@ -78,6 +78,10 @@ upload.
    a new version and upload again. `bridgeSdk: NOT_FOUND` goes to the `playgama-bridge` skill, and
    `get_archive_qa_tool_link` with `mode: certification` shows why Bridge didn't start.
 
+When sharing an unpacked build (`processing: DONE`), call `get_archive_qa_tool_link` without `mode` for debugging
+or with `mode: headless` for mobile play and performance checks. If the developer wants both, request each link
+separately for the same archive and label them **QA panel** and **Headless**. Share the URLs as returned.
+
 ## 5. Covers from the game itself
 
 Qualification and moderation both need all three: square 800x800, portrait 1080x1920, landscape 1920x1080, PNG or JPEG,
