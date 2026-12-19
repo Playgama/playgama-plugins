@@ -63,9 +63,9 @@ takes Bridge 2.2.0 or newer. If the game doesn't have it, or has v1, use the `pl
 ## 3. Try it before uploading
 
 Serve the build with `node scripts/serve.mjs dist` (add `--isolate` for a threaded export such as Godot 4's) and call
-`get_local_game_qa_tool_link` with the address it prints. Hand the developer the link exactly as answered: the QA Tool
-runs the game in the Bridge harness, which is where ads, pause and saves can be tried. Ten minutes here saves a failed
-upload.
+`get_local_game_qa_tool_link` with the address it prints. Omit `mode` to debug ads, pause and saves in the QA panel.
+Use `mode: headless` to play without the panel. For both links, reuse the first link's `sessionId` on the second call.
+Share the URLs as returned. On mobile, the game URL must be reachable from the phone.
 
 ## 4. Upload
 

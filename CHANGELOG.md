@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- playgama-publish: offer a headless QA link for mobile play and performance checks on uploaded builds.
+- playgama-publish: offer a headless QA link for mobile play and performance checks on local and uploaded builds.
 
 - playgama-publish: a content check that didn't pass (`contentCheck: LOAD_FAILED` in `get_qualification_state`, a
   reviewer couldn't get to gameplay in the live build) — the agent checks the build in the QA Tool, helps fix it and
