@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- playgama-bridge and playgama-publish: explain how to check Bridge startup before uploading a build.
+
+- playgama-publish: offer a headless QA link for mobile play and performance checks on local and uploaded builds.
+
 - playgama-publish: a content check that didn't pass (`contentCheck: LOAD_FAILED` in `get_qualification_state`, a
   reviewer couldn't get to gameplay in the live build) — the agent checks the build in the QA Tool, helps fix it and
   publishes a new one; a boost waiting for the check waits for that build. Needs the server with `contentCheck`.
