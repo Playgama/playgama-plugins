@@ -64,7 +64,8 @@ takes Bridge 2.2.0 or newer. If the game doesn't have it, or has v1, use the `pl
 
 Serve the build with `node scripts/serve.mjs dist` (add `--isolate` for a threaded export such as Godot 4's) and call
 `get_local_game_qa_tool_link` with the address it prints. Omit `mode` to debug ads, pause and saves in the QA panel.
-Use `mode: headless` to play without the panel. For both links, reuse the first link's `sessionId` on the second call.
+Use `mode: headless` to play without the panel or `mode: certification` for the checklist and Bridge startup log.
+To share multiple views of the same session, reuse the returned `sessionId` on subsequent calls.
 Share the URLs as returned. On mobile, the game URL must be reachable from the phone.
 
 ## 4. Upload
