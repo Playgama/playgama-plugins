@@ -61,7 +61,8 @@ send that report again; if they say not to send reports, send none. Either way, 
    - hide what the platform does not support: rewarded buttons, the shop, the leaderboard, sign-in and links out when
      their Bridge flags say so.
 5. **Try it.** Serve the build and open the QA Tool with `get_local_game_qa_tool_link`: it runs the game in the
-   Bridge harness, where ads, pause and saves can be tried. After an upload, `get_archive_status` should answer
+   Bridge harness, where ads, pause and saves can be tried. Use `mode: certification` to inspect the Bridge startup
+   log before uploading. After an upload, `get_archive_status` should answer
    `bridgeSdk: FOUND` with `analysis.bridgeVersion` 2.2.0 or newer. If it says NOT_FOUND, `get_archive_qa_tool_link`
    with `mode: certification` shows why Bridge didn't start.
 

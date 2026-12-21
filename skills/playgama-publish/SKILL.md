@@ -63,9 +63,10 @@ takes Bridge 2.2.0 or newer. If the game doesn't have it, or has v1, use the `pl
 ## 3. Try it before uploading
 
 Serve the build with `node scripts/serve.mjs dist` (add `--isolate` for a threaded export such as Godot 4's) and call
-`get_local_game_qa_tool_link` with the address it prints. Hand the developer the link exactly as answered: the QA Tool
-runs the game in the Bridge harness, which is where ads, pause and saves can be tried. Ten minutes here saves a failed
-upload.
+`get_local_game_qa_tool_link` with the address it prints. Omit `mode` to debug ads, pause and saves in the QA panel.
+Use `mode: headless` to play without the panel or `mode: certification` for the checklist and Bridge startup log.
+To share multiple views of the same session, reuse the returned `sessionId` on subsequent calls.
+Share the URLs as returned. On mobile, the game URL must be reachable from the phone.
 
 ## 4. Upload
 
@@ -77,6 +78,10 @@ upload.
 4. On PROBLEM or NOT_CHECKED, give the developer `state.message` word for word: it names what is wrong. Fix it, pack
    a new version and upload again. `bridgeSdk: NOT_FOUND` goes to the `playgama-bridge` skill, and
    `get_archive_qa_tool_link` with `mode: certification` shows why Bridge didn't start.
+
+When sharing an unpacked build (`processing: DONE`), call `get_archive_qa_tool_link` without `mode` for debugging
+or with `mode: headless` for mobile play and performance checks. If the developer wants both, request each link
+separately for the same archive and label them **QA panel** and **Headless**. Share the URLs as returned.
 
 ## 5. Covers from the game itself
 
