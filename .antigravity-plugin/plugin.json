@@ -1,8 +1,8 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "playgama",
-  "displayName": "Playgama for Developers",
-  "version": "1.7.0",
+  "displayName": "Playgama for Game Developers",
+  "version": "1.7.2",
   "description": "Publish HTML5 games on Playgama from your agent: upload builds and covers, fill in the form, get a playable link and see how players do.",
   "logo": "assets/logo-antigravity.png",
   "suggestedPrompts": [
@@ -20,12 +20,22 @@
   "license": "Apache-2.0",
   "keywords": [
     "playgama",
+    "html5",
     "html5-games",
     "web-games",
+    "browser-games",
     "game-publishing",
+    "publish-games",
+    "game-development",
+    "game-developers",
+    "indie-games",
+    "game-analytics",
     "bridge-sdk",
     "game-video",
     "gamedev",
+    "godot",
+    "unity-webgl",
+    "phaser",
     "mcp"
   ]
 }

@@ -8,7 +8,7 @@
     {
       "name": "playgama-developer-cabinet",
       "source": "./",
-      "description": "Publish and manage HTML5 games on Playgama from an agent: create games, upload builds and covers, edit in-app products and leaderboards, get QA links, publish a game for qualification at a playable link and bring its first players. Its skills check and pack a build, integrate the Bridge SDK and make a trailer of the game."
+      "description": "Publish and manage HTML5 and web games on Playgama from an agent: create games, upload builds and covers, edit in-app products and leaderboards, get QA links, publish a game for qualification at a playable link, bring its first players and read its analytics. Its skills check and pack a build, integrate the Bridge SDK and make a trailer of the game. Works with any web engine: JavaScript, Phaser, Three.js, Unity WebGL, Godot, Construct 3, GDevelop, GameMaker, Defold, Cocos Creator."
     },
     {
       "name": "playgama-ad",

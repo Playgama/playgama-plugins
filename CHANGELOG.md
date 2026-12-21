@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.7.2
+
+The plugin is listed as "Playgama for Game Developers", and its description and keywords name the games and engines
+developers search for (HTML5 and web games, Godot, Unity WebGL, Phaser and others). Its technical name stays
+`playgama-developer-cabinet`, so installs keep working.
 
 - playgama-bridge and playgama-publish: explain how to check Bridge startup before uploading a build.
 

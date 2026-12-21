@@ -46,6 +46,8 @@ rel = {p: p.relative_to(root).as_posix() for p in files}
 packed = []
 for p in files:
     r = rel[p]
+    if r == '.git' or r.startswith('.git/'):
+        continue
     if JUNK.search(r):
         warn(f'left out of the ZIP: {r}')
         continue
