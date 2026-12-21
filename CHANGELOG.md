@@ -1,9 +1,9 @@
 # Changelog
 
-## 1.7.2, the Claude directory edition
+## 1.7.3, the Claude directory edition
 
-The plugin is listed as "Playgama for Game Developers", and its description and keywords name the games and engines
-developers search for. From the full edition's 1.7.2:
+The description and keywords name the games and engines developers search for. The directory refused 1.7.2 for a new
+listed name, so the name stays as it was. From the full edition's 1.7.2:
 
 - playgama-publish: before publishing for qualification or sending a catalog update, the agent offers to test the
   build itself in the QA Tool, and asks for permission to publish only after the results or an explicit skip.

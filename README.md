@@ -1,4 +1,4 @@
-# Playgama for Game Developers
+# Playgama for Developers
 
 Publish and monetize web games on [Playgama](https://playgama.com) with Claude. The plugin connects Claude to the
 Playgama MCP server, so it can take your game from a local build to a public link: create the game and fill in its

@@ -1,7 +1,7 @@
 {
   "name": "playgama-developer-cabinet",
-  "displayName": "Playgama for Game Developers",
-  "version": "1.7.2",
+  "displayName": "Playgama for Developers",
+  "version": "1.7.3",
   "description": "Publish and manage HTML5 and web games on Playgama from an agent: create games, upload builds and covers, edit in-app products and leaderboards, get QA links, publish a game for qualification at a playable link, bring its first players and read its analytics. Its skills check and pack a build and integrate the Bridge SDK. Works with any web engine: plain JavaScript, Phaser, Unity WebGL, Godot, Construct 3, GDevelop, GameMaker, Defold, Cocos Creator.",
   "author": {
     "name": "Playgama"
