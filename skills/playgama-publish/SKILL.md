@@ -107,18 +107,25 @@ prints the cover slot, format and `contentSize` for each file. Show the develope
 uploading. Then, for each one: `start_cover_upload`, PUT the file, `confirm_cover_upload`. A new cover replaces the
 one in its slot.
 
-**Screenshots and a trailer.** After the covers, offer them once: three or more screenshots of real play and a short
-horizontal trailer. They are optional, and the developer may skip them: the `media` step of `get_launch_steps` names
-what is left in `missingMedia` and never holds the path. The catalog shows the trailer's first 6 seconds without sound
-on the game's card and page, so it opens straight on gameplay that reads without sound: no logo, title or menu first.
-If they have none, the `playgama-game-video` skill films such a clip with its `scripts/film.mjs` and takes screenshots
-from the running game; its trailer format opens on a 3-second logo, so not that one. Film only when they ask. For
-each file:
-`start_media_upload` with its kind (`screenshot`, `trailer` or `video`), PUT the file, `confirm_media_upload`. The
-catalog takes screenshots carried by an update or submit sent after the upload: its publication adds to the end of
-the game's gallery the ones whose delivery the console has not confirmed yet. The trailer reaches the catalog only with
-a submit sent after the upload that a moderator publishes, only up to 100 MiB and only while the game there shows no
-video; other videos stay in the console.
+**Screenshots and videos.** After the covers, offer them once: three or more screenshots of real play, a gameplay clip
+and a trailer. They are optional, and the developer may skip any: the `media` step of `get_launch_steps` names what is
+left in `missingMedia` and never holds the path. The two videos do different jobs:
+
+- **The gameplay clip** (kind `video`) is the game's preview in the catalog. Players can see its first 6 seconds without
+  sound on the game's card and in link previews, so it is horizontal and opens straight on gameplay that reads without
+  sound: no logo, title or menu first. The catalog takes the newest `video` that is a non-fragmented MP4 up to 100 MiB.
+- **The trailer** (kind `trailer`) is one full horizontal video of up to 60 seconds, where a logo and branding fit: a
+  non-fragmented MP4 up to 100 MiB. The catalog keeps it apart from the preview, so don't promise when players will see
+  it. With no such clip, the trailer is used as the preview too, so the clip matters most.
+
+If they have none, the `playgama-game-video` skill films the clip with its `scripts/film.mjs`, makes the trailer and
+takes screenshots from the running game. Film only when they ask. For each file: `start_media_upload` with its kind
+(`screenshot`, `video` or `trailer`), PUT the file, `confirm_media_upload`.
+
+The catalog takes screenshots carried by an update or submit sent after the upload: its publication adds to the end of
+the game's gallery the ones whose delivery the console has not confirmed yet. Videos reach the catalog only with a
+submit sent after the upload that a moderator publishes. The trailer replaces the previous one there; the preview is set
+only while the game there shows no video. Other videos stay in the console.
 
 ## 6. The form
 
@@ -205,9 +212,8 @@ the same tools.
   once. Name the game and build, and explain that all catalog players receive the update without moderation.
   **Proceed only on an explicit yes to this update.** Do not name a trailer or videos in the `updateNote`: an update without moderation does
   not carry them, and an update for them alone changes nothing players see. If the `media` step of `get_launch_steps`
-  still lists `trailer` in `missingMedia`, offer a trailer once, as for a new game: it appears in the catalog only
-  after a moderator publishes a submit the developer sends in the console after the upload, and only while the game
-  there shows no video.
+  still lists `video` or `trailer` in `missingMedia`, offer them once more, as for a new game: they reach the catalog
+  only after a moderator publishes a submit the developer sends in the console after the upload.
   `send_playgama_catalog_update` takes the build and a
   required `updateNote`, written as for qualification, and answers a `releaseId`: follow the PLAYGAMA publication with
   that `releaseId` in `get_publications` until it is PUBLISHED. FAILED means players keep the previous build: tell the
