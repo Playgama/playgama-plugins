@@ -177,10 +177,15 @@ the same tools.
 - `get_qualification_traffic` says what's on offer. A referral bonus needs no post. The share bonus needs 1 or 2 public
   posts that the developer has actually published: ask for their links and never make one up. A campaign can't be
   undone, so **ask before `start_qualification_traffic`**, then follow its run until it leaves PENDING. A run with
-  `awaitingScreening: true` starts by itself after the game's content check: tell the developer and don't poll it.
+  `awaitingScreening: true` waits for the game's content check and then starts by itself, unless the check leaves the
+  game without free traffic: then the run ends FAILED and the bonus comes back. Tell the developer it may not start,
+  and don't poll it.
   If `get_qualification_state` shows `contentCheck: LOAD_FAILED`, a reviewer couldn't get to gameplay in the live
   build: the boost waits for a new build. Check the build with `get_archive_qa_tool_link`, help fix it, then upload
   and publish a new one; publishing the same build again doesn't help.
+  `contentCheck: BAD_CONTENT_QUALITY` means the game doesn't meet the content requirements: relay
+  `contentCheckMessage`. The game stays published and can still reach the catalog by its qualification targets, but
+  gets no free traffic, so don't offer a boost. Don't fix it with a new build: only another game is checked again.
   Present a free boost without a dollar amount. Paid traffic is the developer's, in the console.
 
 ## 9. Afterwards

@@ -9,6 +9,12 @@
 - playgama-publish: a content check that didn't pass (`contentCheck: LOAD_FAILED` in `get_qualification_state`, a
   reviewer couldn't get to gameplay in the live build) — the agent checks the build in the QA Tool, helps fix it and
   publishes a new one; a boost waiting for the check waits for that build. Needs the server with `contentCheck`.
+- playgama-publish, qualification traffic: a boost waiting for the content check no longer surely starts after it.
+  The check can leave the game without free traffic; then the run ends FAILED and the bonus comes back. The agent
+  tells the developer the boost may not start.
+- playgama-publish: a game that doesn't meet the content requirements (`contentCheck: BAD_CONTENT_QUALITY` in
+  `get_qualification_state`) — the agent relays `contentCheckMessage`, offers no free boost and doesn't answer it with
+  a new build. Needs the server with `contentCheckMessage`.
 
 ## 1.7.0
 
