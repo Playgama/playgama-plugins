@@ -70,8 +70,10 @@ need more than a plain static server: a threaded export, such as Godot 4's with 
 (`.br`, `.gz`, as Unity writes them) need their `Content-Encoding`. If the server at hand can't send them, upload first
 and use `get_archive_qa_tool_link` instead.
 
-Hand the developer the link exactly as answered: the QA Tool runs the game in the Bridge harness, which is where ads,
-pause and saves can be tried. Ten minutes here saves a failed upload. Stop the server when you're done.
+The QA Tool runs the game in the Bridge harness. Leave `mode` out to try ads, pause and saves in the QA panel, use
+`mode: headless` to play without the panel, or `mode: certification` for the checklist and the Bridge startup log. To
+show several views of the same session, send the `sessionId` the first answer returned on the next calls. Hand the
+developer each link exactly as answered. Ten minutes here saves a failed upload. Stop the server when you're done.
 
 ## 4. Upload
 
@@ -83,6 +85,10 @@ pause and saves can be tried. Ten minutes here saves a failed upload. Stop the s
 4. On PROBLEM or NOT_CHECKED, give the developer `state.message` word for word: it names what is wrong. Fix it, pack
    a new version and upload again. `bridgeSdk: NOT_FOUND` goes to the `playgama-bridge` skill, and
    `get_archive_qa_tool_link` with `mode: certification` shows why Bridge didn't start.
+
+Once a build is unpacked (`processing: DONE`), `get_archive_qa_tool_link` gives a link to it: without `mode` for
+debugging, with `mode: headless` for play and performance checks on a phone. If the developer wants both, ask for each
+for the same archive and label them **QA panel** and **Headless**. Hand them over exactly as answered.
 
 ## 5. Covers from the game itself
 
@@ -133,17 +139,30 @@ Show the developer the texts and the category before the first save, and the oth
 AI classification runs independently of the developer's category selection and is best effort. Do not wait for its
 result before publishing for qualification: a pending or failed classifier must never block publication.
 
+## QA before publication
+
+Before publishing for qualification or sending a catalog update, ask whether you should test the chosen build
+yourself: a full check for a first release, the changed parts for an update. Wait for yes or no. On yes, call
+`get_archive_qa_tool_link` with that `archiveId` and `mode: agent`, and run the checks its answer lays out. Report
+what you found, and what you couldn't check, in the chat only. A local run doesn't test the uploaded build. Fix what
+you find within what the developer agreed to.
+
+After the results, or an explicit skip, ask separately for permission to publish, and wait for a new yes. If the build
+changes, ask both again. Before you hand the developer a step they take in the console, ask about QA too. Only the
+developer can submit in the console.
+
 ## 7. Publish for qualification
 
 Publishing for qualification puts the game on Playgama at a temporary link: anyone with the link can play at once,
-before moderation. **Ask the developer before publishing.**
+before moderation.
 
 Before December 2026 these tools were named after the sandbox: `publish_sandbox`, `get_sandbox_state`,
 `get_sandbox_share`, `get_sandbox_traffic`, `start_sandbox_traffic`. If the client still lists the old names, they are
 the same tools.
 
 1. `get_qualification_state` with the `archiveId` says whether `publish_for_qualification` would refuse and why; fix
-   that first.
+   that first. Then follow [QA before publication](#qa-before-publication). When you ask to publish, name the build
+   and say who can play it at the temporary link.
 2. `publish_for_qualification`. When this build replaces a live one, send an `updateNote` (its rules are in the tool's
    description). Publication takes a few minutes: follow the game's qualification publication in
    `get_publications` (its type is named after the sandbox), waiting its `retryAfterSeconds` between reads, until it is PUBLISHED. FAILED means it never went live and no reason
@@ -157,7 +176,15 @@ the same tools.
 - `get_qualification_traffic` says what's on offer. A referral bonus needs no post. The share bonus needs 1 or 2 public
   posts that the developer has actually published: ask for their links and never make one up. A campaign can't be
   undone, so **ask before `start_qualification_traffic`**, then follow its run until it leaves PENDING. A run with
-  `awaitingScreening: true` starts by itself after the game's content check: tell the developer and don't poll it.
+  `awaitingScreening: true` waits for the game's content check and then starts by itself, unless the check leaves the
+  game without free traffic: then the run ends FAILED and the bonus comes back. Tell the developer it may not start,
+  and don't poll it.
+  If `get_qualification_state` shows `contentCheck: LOAD_FAILED`, a reviewer couldn't get to gameplay in the live
+  build: the boost waits for a new build. Check the build with `get_archive_qa_tool_link`, help fix it, then upload
+  and publish a new one; publishing the same build again doesn't help.
+  `contentCheck: BAD_CONTENT_QUALITY` means the game doesn't meet the content requirements: relay
+  `contentCheckMessage`. The game stays published and can still reach the catalog by its qualification targets, but
+  gets no free traffic, so don't offer a boost. Don't fix it with a new build: only another game is checked again.
   Present a free boost without a dollar amount. Paid traffic is the developer's, in the console.
 
 ## 9. Afterwards
@@ -169,9 +196,10 @@ the same tools.
   `get_submission_state` says what moderation still needs. The developer submits in the console; you can't, and
   neither can you roll back, delete things or upload other assets.
 - **An update of a game live in the catalog** can skip moderation. `get_submission_state` with the `archiveId` and
-  `reviewType: AUTO` says whether it would be refused and why; fix that first. Then ask the developer once, naming the
-  game, the build and that every catalog player gets it with no moderator checking it, and **go on only on their
-  explicit yes to this update**. Do not name a trailer or videos in the `updateNote`: an update without moderation does
+  `reviewType: AUTO` says whether it would be refused and why. Fix that first, then follow
+  [QA before publication](#qa-before-publication). After the results or an explicit skip, ask for permission to
+  publish once, naming the game and the build and saying that every catalog player gets it with no moderator checking
+  it. **Go on only on an explicit yes to this update.** Do not name a trailer or videos in the `updateNote`: an update without moderation does
   not carry them, and an update for them alone changes nothing players see. `send_playgama_catalog_update` takes the build and a
   required `updateNote`, written as for qualification, and answers a `releaseId`: follow the PLAYGAMA publication with
   that `releaseId` in `get_publications` until it is PUBLISHED. FAILED means players keep the previous build: tell the

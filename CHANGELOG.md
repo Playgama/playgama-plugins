@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.2, the Claude directory edition
+
+The plugin is listed as "Playgama for Game Developers", and its description and keywords name the games and engines
+developers search for. From the full edition's 1.7.2:
+
+- playgama-publish: before publishing for qualification or sending a catalog update, the agent offers to test the
+  build itself in the QA Tool, and asks for permission to publish only after the results or an explicit skip.
+- playgama-publish: QA links for play and performance checks on a phone, and several views of one QA session.
+- playgama-bridge and playgama-publish: the Bridge startup log can be checked before an upload.
+- playgama-publish: a content check that didn't pass waits for a new build; a game that doesn't meet the content
+  requirements gets no free boost; a boost waiting for the content check may not start.
+
 ## 1.7.1, the Claude directory edition
 
 The directory's text check refused 1.7.0 again, for addresses and for a step it read as an install step. Nothing the
