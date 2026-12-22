@@ -6,6 +6,10 @@ The plugin is listed as "Playgama for Game Developers", and its description and 
 developers search for (HTML5 and web games, Godot, Unity WebGL, Phaser and others). Its technical name stays
 `playgama-developer-cabinet`, so installs keep working.
 
+- playgama-publish: two videos instead of one. A gameplay clip is the game's preview in the catalog and opens straight
+  on gameplay; the trailer is a full video of up to 60 seconds with branding. The agent offers them once more to a game
+  live in the catalog that lacks one. Needs the server whose `missingMedia` names `video`.
+
 - playgama-bridge and playgama-publish: explain how to check Bridge startup before uploading a build.
 
 - playgama-publish: offer a headless QA link for mobile play and performance checks on local and uploaded builds.
