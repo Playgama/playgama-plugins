@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.4, the Claude directory edition
+
+The plugin is now called Playgama for Game Developers. Nothing else changes.
+
 ## 1.7.3, the Claude directory edition
 
 The description and keywords name the games and engines developers search for. The directory refused 1.7.2 for a new
