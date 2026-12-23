@@ -1,6 +1,6 @@
 ---
 name: playgama-ad
-description: Monetize a website with Playgama Ad and keep it earning. Proposes the Playgama Ad SDK or Prebid.js with the playgama bidder and follows the user's choice, registers the site, sets up ad units and formats (banner, interstitial, rewarded), publishes ads.txt, wires the ads into the project, checks the integration and explains revenue changes from the account's own numbers. Use it whenever the user wants to add ads or monetization to a site, a web app or a web game, add or configure ad formats, check that Playgama ads work, or asks why ad revenue, CPM, fill or impressions changed, even if they never say "Playgama Ad", "SDK" or "MCP".
+description: Monetize a website with Playgama Ad and keep it earning. Proposes the Playgama Ad SDK or Prebid.js with the playgama bidder and follows the user's choice, registers the site, sets up ad units and formats (banner, interstitial, rewarded), publishes ads.txt, wires the ads into the project, checks the integration and explains revenue changes from the account's own numbers. Use it whenever the user wants to add ads or monetization to a site, a web app or a web game, add or configure ad formats, check that Playgama ads work, audit a live site's ad integration, or asks why ad revenue, CPM, fill or impressions changed, even if they never say "Playgama Ad", "SDK" or "MCP".
 ---
 
 # Playgama Ad on a site
@@ -153,6 +153,10 @@ A refusal is an answer with `ok: false` and an `error`: read its `message`, and 
 
 Go through [references/checklist.md](references/checklist.md) and answer in its two parts: what you verified, and
 what needs the real environment. A check you could not run is not a pass.
+
+"Audit my site", "why are there no ads on my site", or any check of a site that is already published: follow the
+checklist's last section, "Auditing a published site". It compares the account, the live pages and the figures, needs
+no access to the project, and has its own form of report.
 
 ## Revenue questions
 
