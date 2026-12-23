@@ -9,6 +9,7 @@ Try:
 
 - "Add Playgama ads to this site."
 - "Check that the Playgama ads on my site are set up correctly."
+- "Audit the Playgama ads on example.com and tell me what to fix."
 - "How did my Playgama ad revenue change last week?"
 
 ## What's inside
@@ -16,7 +17,7 @@ Try:
 | Part | What it does |
 |---|---|
 | **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit |
-| **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js with the `playgama` bidder and follows your choice, registers the site, wires the ads in from the live documentation, checks the integration against a checklist, and reads revenue by a fixed method |
+| **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js with the `playgama` bidder and follows your choice, registers the site, wires the ads in from the live documentation, checks the integration against a checklist, audits a published site, and reads revenue by a fixed method |
 
 The server's tools:
 
