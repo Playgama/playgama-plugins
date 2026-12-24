@@ -16,7 +16,7 @@ Try:
 
 | Part | What it does |
 |---|---|
-| **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit |
+| **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit. It also reads Playgama Ad's live documentation |
 | **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js with the `playgama` bidder and follows your choice, registers the site, wires the ads in from the live documentation, checks the integration against a checklist, audits a published site, and reads revenue by a fixed method |
 
 The server's tools:
@@ -25,6 +25,7 @@ The server's tools:
 |---|---|---|
 | `get_ad_account` | Your accounts: CLID, level, sites, ad units, placements, banner refresh | no |
 | `get_ad_revenue` | Impressions, clicks and net revenue: totals, by day, by ad unit | no |
+| `get_ad_docs` | The live documentation of Playgama Ad: the list of pages, or one page | no |
 | `add_site` | Adds a site; the first one creates your ad account | adds |
 | `check_ads_txt` | Fetches a site's ads.txt and compares it with the expected lines | saves the result |
 | `create_ad_unit` | Creates an ad unit for a Prebid.js site | adds |
@@ -74,8 +75,8 @@ without a publisher account, its Owner gets one the same way. You can see and re
   Tools that replace or remove something are marked destructive, so your client asks first. The agent can do what
   your role in the cabinet allows: a Viewer's agent only reads.
 - **Terms.** The agent can't accept an integration's terms: the tool answers a link, and you accept in the browser.
-- **The skill** runs nothing of its own: it has no scripts and no hooks. It reads Playgama's public documentation and
-  the Prebid.js bidder page, and edits your project's files as any coding task does.
+- **The skill** runs nothing of its own: it has no scripts and no hooks. It reads Playgama Ad's documentation
+  through the MCP server and edits your project's files as any coding task does.
 
 ## Licence
 
