@@ -64,9 +64,11 @@ send that report again; if they say not to send reports, send none. Either way, 
    Bridge harness, where ads, pause and saves can be tried. Use `mode: certification` to inspect the Bridge startup
    log before uploading. Check `processing` in `get_archive_status` first. While PENDING, keep polling.
    On FAILED, show `errorMessage` and `errorCode` and request a corrected ZIP. Skip SDK diagnosis for that upload.
-   On DONE, the expected result is
-   `bridgeSdk: FOUND` with `analysis.bridgeVersion` 2.2.0 or newer. If it says NOT_FOUND, `get_archive_qa_tool_link`
-   with `mode: certification` shows why Bridge didn't start.
+   On DONE, poll until `state.status` leaves CHECKING. The expected result is
+   `bridgeSdk: FOUND` with `analysis.bridgeVersion` 2.2.0 or newer. Check `state.status` before diagnosing startup.
+   On NOT_CHECKED, relay `state.message` word for word and follow its retry instructions. Even NOT_FOUND
+   is inconclusive if the check stopped early. For PROBLEM with `state.reason: BRIDGE_NOT_INITIALIZED`,
+   inspect the startup log via `get_archive_qa_tool_link` with `mode: certification`.
 
 ## What trips games up
 
