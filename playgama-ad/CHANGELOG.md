@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+The skill reads the documentation through the Playgama Ad MCP server.
+
+- `get_ad_docs` lists the pages of the live documentation and reads one, for the Ad SDK and Prebid.js. The skill no
+  longer sends the agent to external sites for it.
+- Before the user signs in, the agent proposes the integration and prepares the places for the ads; it writes the ad
+  code after the sign-in, from the documentation.
+
 ## 0.2.0
 
 The skill audits a site that is already published, without access to its project.

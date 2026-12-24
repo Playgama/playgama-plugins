@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "playgama-ad",
   "displayName": "Playgama Ad",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Monetize your site with Playgama Ad from your agent: register the site, set up ad units and ads.txt, wire the ads in and read the revenue.",
   "logo": "assets/logo-antigravity.png",
   "suggestedPrompts": [
