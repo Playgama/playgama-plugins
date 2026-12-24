@@ -1,6 +1,6 @@
 {
   "name": "playgama-ad",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Monetize a website with Playgama Ad from an agent: register the site, choose the Playgama Ad SDK or Prebid.js, set up ad units, ads.txt and the consent banner, and read the revenue. Its skill wires the ads into the project, checks the integration and explains revenue changes.",
   "author": {
     "name": "Playgama",
