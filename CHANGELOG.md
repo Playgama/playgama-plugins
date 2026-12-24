@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- playgama-publish and playgama-bridge: follow the archive check's retry instructions on NOT_CHECKED,
+  even if the check did not detect Bridge.
+
 ## 1.7.2
 
 The plugin is listed as "Playgama for Game Developers", and its description and keywords name the games and engines

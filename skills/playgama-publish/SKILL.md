@@ -75,9 +75,11 @@ Share the URLs as returned. On mobile, the game URL must be reachable from the p
    Windows call it curl.exe, because plain curl in PowerShell is a different command.
 3. `confirm_archive_upload`, then poll `get_archive_status` every 15 seconds or so until `state.status` leaves
    CHECKING.
-4. On PROBLEM or NOT_CHECKED, give the developer `state.message` word for word: it names what is wrong. Fix it, pack
-   a new version and upload again. `bridgeSdk: NOT_FOUND` goes to the `playgama-bridge` skill, and
-   `get_archive_qa_tool_link` with `mode: certification` shows why Bridge didn't start.
+4. On PROBLEM or NOT_CHECKED, give the developer `state.message` word for word.
+   - On NOT_CHECKED, follow the retry instructions. The check may have stopped before Bridge could start,
+     so `bridgeSdk: NOT_FOUND` alone is no reason to change the build.
+   - On PROBLEM, fix the reported issue, pack a new version and upload again. For BRIDGE_NOT_INITIALIZED,
+     use the `playgama-bridge` skill and inspect the startup log via `get_archive_qa_tool_link` with `mode: certification`.
 
 When sharing an unpacked build (`processing: DONE`), call `get_archive_qa_tool_link` without `mode` for debugging
 or with `mode: headless` for mobile play and performance checks. If the developer wants both, request each link

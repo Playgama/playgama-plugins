@@ -63,8 +63,10 @@ send that report again; if they say not to send reports, send none. Either way, 
 5. **Try it.** Serve the build and open the QA Tool with `get_local_game_qa_tool_link`: it runs the game in the
    Bridge harness, where ads, pause and saves can be tried. Use `mode: certification` to inspect the Bridge startup
    log before uploading. After an upload, `get_archive_status` should answer
-   `bridgeSdk: FOUND` with `analysis.bridgeVersion` 2.2.0 or newer. If it says NOT_FOUND, `get_archive_qa_tool_link`
-   with `mode: certification` shows why Bridge didn't start.
+   `bridgeSdk: FOUND` with `analysis.bridgeVersion` 2.2.0 or newer. Check `state.status` before diagnosing startup.
+   On NOT_CHECKED, relay `state.message` word for word and follow its retry instructions. Even NOT_FOUND
+   is inconclusive if the check stopped early. For PROBLEM with `state.reason: BRIDGE_NOT_INITIALIZED`,
+   inspect the startup log via `get_archive_qa_tool_link` with `mode: certification`.
 
 ## What trips games up
 
