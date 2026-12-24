@@ -27,10 +27,9 @@ and its ad units.
    - *ads.txt:* a site's `last_check` with `missing_lines` or an `error` means the site is not sold in full, or at
      all. Run `check_ads_txt` for a fresh answer.
    - *Stage:* the account's `stage`, 1 to 3, is its Level in the cabinet, and sets which buyers compete for its
-     impressions: Playgama's advertisers at 1, external ad buyers too at 2, Google's buyers too at 3. The next
-     level asks for a daily ad reach, passed traffic quality and content reviews and a verified ads.txt; no tool
-     changes the stage. The requirements and the account's progress are on the cabinet's Overview page
-     (`https://ads.playgama.com`).
+     impressions: Playgama's advertisers at 1, external ad buyers too at 2, Google's buyers too at 3. The next level
+     asks for a daily ad reach, passed traffic quality and content reviews and a verified ads.txt; no tool changes the
+     stage. The requirements and the account's progress are on the Overview page of the Playgama Ad cabinet.
    - *Ad units:* a disabled or deleted unit shows as lost impressions on that unit.
 5. **Look at the project when the numbers point there.** A drop in impressions that begins on a release day sends you
    to the code: what changed in when and how often ads are requested.

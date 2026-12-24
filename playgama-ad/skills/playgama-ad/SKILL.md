@@ -1,13 +1,14 @@
 ---
 name: playgama-ad
 description: Monetize a website with Playgama Ad and keep it earning. Proposes the Playgama Ad SDK or Prebid.js with the playgama bidder and follows the user's choice, registers the site, sets up ad units and formats (banner, interstitial, rewarded), publishes ads.txt, wires the ads into the project, checks the integration and explains revenue changes from the account's own numbers. Use it whenever the user wants to add ads or monetization to a site, a web app or a web game, add or configure ad formats, check that Playgama ads work, audit a live site's ad integration, or asks why ad revenue, CPM, fill or impressions changed, even if they never say "Playgama Ad", "SDK" or "MCP".
+license: Apache-2.0
 ---
 
 # Playgama Ad on a site
 
-The Playgama Ad MCP server (`https://ads.playgama.com/mcp`, called `playgama-ad` in this plugin) is the account side:
-the user's ad account, its sites, ad units, ads.txt, consent banner, banner refresh and revenue. This skill is the
-other half: the work in the user's project, and the order to do it in.
+The Playgama Ad MCP server, called `playgama-ad` in this plugin, is the account side: the user's ad account, its
+sites, ad units, ads.txt, consent banner, banner refresh and revenue. This skill is the other half: the work in the
+user's project, and the order to do it in.
 
 The **CLID** is the id of an ad account. Every tool but `get_ad_account` and `get_ad_revenue` takes it, and the
 site's code carries it, so Playgama knows whose ads these are. A user may have several accounts, each with its CLID.
@@ -44,27 +45,24 @@ Each site has one integration; an account can hold sites of both. Look at the pr
 why, and let the user choose. Don't choose for them, and don't move a site to the other integration without asking:
 `switch_site_integration` changes the lines the site must publish in its ads.txt.
 
-## Read the live docs, not your memory
+## Read the reference, not your memory
 
-Both integrations change between releases. Read the current pages every time:
+Both integrations change between releases, and what you remember may be out of date. Before you write or judge code,
+read the one for the site's integration:
 
-- **Playgama Ad:** `https://wiki.playgama.com/playgama-ad/llms.txt` indexes every page of its documentation, and
-  adding `.md` to a page's URL gives its Markdown. The Standalone SDK page
-  (`https://wiki.playgama.com/playgama-ad/integration/standalone-sdk.md`) has the script, initialization, every
-  request method and the ad's states and events; the index also lists the pages on ads.txt, banner refresh and
-  policy.
-- **Prebid.js:** `https://docs.prebid.org/dev-docs/bidders/playgama.html` has the bid params, consent notes and what
-  the adapter stores. The site's Prebid.js build must include the `playgamaBidAdapter` module: a build from npm
-  imports it next to the site's other adapters (`prebid.js/modules/playgamaBidAdapter`), a downloaded build is made
-  again with it selected. An old Prebid.js may not have the module yet; then the upgrade comes first, and it is the
-  user's call.
+- **Playgama Ad SDK:** [references/ad-sdk.md](references/ad-sdk.md) has loading, initialization, every request method
+  and the ad's states and events.
+- **Prebid.js:** [references/prebid.md](references/prebid.md) has the bid's params, consent and storage.
+
+What the tools answer about the account (the script's URL, the placements, the ids, the ads.txt lines) is newer than
+any text here: follow the tools.
 
 ## Before you start: the user signs in
 
 If you see none of the server's tools (`get_ad_account`, `add_site` and the rest), the user connects it once: they
-start the sign-in for the `playgama-ad` server from their agent's MCP settings, sign in to their Playgama account in
-the browser that opens, or create one there and confirm its email, and allow the connection. There is no token to
-copy. Never ask for a password or a token in the chat.
+start the sign-in for the `playgama-ad` connection, sign in to their Playgama account in the browser that opens, or
+create one there and confirm its email, and allow the connection. There is no token to copy. Never ask for a password
+or a token in the chat.
 
 **The user can't sign in now.** Say what signing in is for (the account, its CLID, ad units, the ads.txt lines), and
 do the part that needs no account: study the project, propose the integration, and prepare the code with a clearly
@@ -82,10 +80,11 @@ sign in, add the site, put the real ids in, publish ads.txt.
    `add_site_creates_account: true`, `add_site` with a `name`, the `domain` and the `integration`, and no `clid`,
    creates the account with its first site, in the user's cabinet when they own one. With none and
    `add_site_creates_account: false`, the user's cabinet has no publisher account and they may not add it: its Owner
-   adds one in the cabinet, or Playgama does (partners@playgama.com). Tell them so and carry on with the part that
-   needs no account. With one, `add_site` with its `clid` adds the site, unless the account lists it already. With
-   several, ask which account the site belongs to. Give the `domain` without `www.`. A domain another account has
-   registered is refused: if the site is the user's, they write to partners@playgama.com.
+   adds one in the cabinet, or Playgama Ad support does (its link is on this plugin's page in Claude's directory).
+   Tell them so and carry on with the part that needs no account. With one, `add_site` with its `clid` adds the site,
+   unless the account lists it already. With several, ask which account the site belongs to. Give the bare `domain`,
+   without a www prefix. A domain another account has registered is refused: if the site is the user's, they write to
+   Playgama Ad support.
 4. **Terms.** When a tool answers `terms_required`, give the user the `terms_url` from the answer, wait until they
    say they have accepted, and call the tool again. You can't accept for them, and nothing else works around it.
 5. **Ad units and the CLID.** Read `get_ad_account` again.
@@ -98,17 +97,18 @@ sign in, add the site, put the real ids in, publish ads.txt.
      and a Prebid unit has no floor. `ad_unit_id` in the answer is the generated id for the bid's `adUnitId`. If
      the answer is `outcome_unknown`, read `get_ad_account` before creating again: a repeat could leave two units
      alike.
-6. **Wire the ads in**, from the live docs, in the project's own style.
+6. **Wire the ads in**, from the reference, in the project's own style.
    - *Ad SDK:* the script at the site's `sdk_script_url` from `get_ad_account`, one initialization, then the
      requests. Follow [references/placements.md](references/placements.md) for where each format goes. Playgama
      shows a consent banner only for an account at `stage` 3. There, if the site already runs a consent platform,
      `set_cmp_source` with `partner`, so Playgama shows no second banner. Below `stage` 3 the site's own consent
      platform is the only one: its sites report no `cmp_source` and `set_cmp_source` is refused.
    - *Prebid.js:* add the `playgama` bid to each ad unit of the page, with the CLID as `publisherId` and the unit's id
-     as `adUnitId`, the way the site's other bidders are added. Apply the bidder page's consent and storage notes to
-     the site's Prebid config. Leave the other bidders, the price settings and the ad server calls as they are.
-7. **ads.txt.** Each site in `get_ad_account` has `ads_txt.expected`: the lines to publish at
-   `https://<domain>/ads.txt`. Add them to the file the site already has and keep every other seller's line. Or, when
+     as `adUnitId`, the way the site's other bidders are added. Put the reference's consent and storage points to the
+     user and set what they choose in the site's Prebid config. Leave the other bidders, the price settings and the ad
+     server calls as they are.
+7. **ads.txt.** Each site in `get_ad_account` has `ads_txt.expected`: the lines to publish in the `ads.txt` at the
+   root of the site's domain. Add them to the file the site already has and keep every other seller's line. Or, when
    the account has an `ads_txt_url` and the site sells through no one else, the site may redirect `/ads.txt` to it:
    that file holds only Playgama's lines. The file must answer as plain text; a redirect is followed, but not one that
    redirects again after leaving the site. After the site is deployed, call `check_ads_txt`: an empty `error` and no
@@ -125,7 +125,7 @@ sign in, add the site, put the real ids in, publish ads.txt.
 Start from `get_ad_account`, not from the code: it says what the account serves.
 
 - **An Ad SDK site.** The formats are the account's `placements`: use another of them in the code, or tell the user
-  that a new placement is added on Playgama's side (partners@playgama.com). Banner refresh is yours to set:
+  that a new placement is added on Playgama's side, through Playgama Ad support. Banner refresh is yours to set:
   `ad_refresh.placements` lists the banner placements and `ad_refresh.seconds` the current map. `set_ad_refresh`
   replaces the whole map, so send every key you want to keep: `*` is for every placement, a placement's own key
   overrides it, and a value is 0 (off), 45, 60, 90 or 120. With no `*` and no key of its own a banner doesn't
@@ -168,7 +168,7 @@ no access to the project, and has its own form of report.
 
 - **A made-up id.** The CLID and ad unit ids come from the tools. A guessed one requests ads nobody serves.
 - **Ads before initialization.** The Ad SDK takes requests only after its initialization has finished.
-- **A reward without the event.** A rewarded ad's reward is given on the event the docs name for it, never on close
+- **A reward without the event.** A rewarded ad's reward is given on the `rewarded` event, never on close
   or on a timer.
 - **Showing an ad that isn't ready.** A full-screen ad is shown from its ready event; an empty answer must leave the
   page usable.

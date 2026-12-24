@@ -1,9 +1,12 @@
 # Playgama Ad
 
-Monetize your site with [Playgama Ad](https://wiki.playgama.com/playgama-ad)
-from your coding agent. The plugin connects the agent to the Playgama Ad MCP server, so it works with your ad account:
-registers the site, sets up ad units, ads.txt and the consent banner, and reads the revenue. Its skill does the work in
-your project: wires the ads in, checks the integration and explains revenue changes.
+Monetize your own website or web game with [Playgama Ad](https://wiki.playgama.com/playgama-ad) from Claude. The plugin
+connects Claude to the Playgama Ad MCP server, so it works with your ad account: it registers the site, sets up ad
+units, ads.txt and the consent banner, and reads the revenue. Its skill does the work in your project: it adds the ads,
+checks the integration and explains revenue changes.
+
+The plugin is a tool for site owners. It shows no ads in Claude and promotes nothing: the ads appear only on your site,
+where you decide to put them.
 
 Try:
 
@@ -16,14 +19,14 @@ Try:
 
 | Part | What it does |
 |---|---|
-| **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit |
-| **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js with the `playgama` bidder and follows your choice, registers the site, wires the ads in from the live documentation, checks the integration against a checklist, audits a published site, and reads revenue by a fixed method |
+| **Playgama Ad MCP server** | Your ad account: its sites and their integration, ad units, the ads.txt lines to publish and the check of them, the consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit |
+| **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js and follows your choice, registers the site, adds the ads, checks the integration against a checklist, audits a published site, and reads revenue by a fixed method |
 
 The server's tools:
 
 | Tool | What it does | Changes the account |
 |---|---|---|
-| `get_ad_account` | Your accounts: CLID, level, sites, ad units, placements, banner refresh | no |
+| `get_ad_account` | Your accounts: client id, level, sites, ad units, placements, banner refresh | no |
 | `get_ad_revenue` | Impressions, clicks and net revenue: totals, by day, by ad unit | no |
 | `add_site` | Adds a site; the first one creates your ad account | adds |
 | `check_ads_txt` | Fetches a site's ads.txt and compares it with the expected lines | saves the result |
@@ -34,51 +37,35 @@ The server's tools:
 | `set_ad_refresh` | How often the banners of your Ad SDK sites refresh | replaces |
 | `update_ad_unit`, `delete_ad_unit` | Edit or delete an ad unit of a Prebid.js site | replaces, removes |
 
-## Install
+## First use
 
-**Claude Code:**
-
-```
-/plugin marketplace add Playgama/playgama-plugins
-/plugin install playgama-ad@playgama-plugins
-```
-
-or for one session only, from a clone of this repository: `claude --plugin-dir /path/to/playgama-plugins/playgama-ad`.
-
-**Codex:**
-
-```bash
-codex plugin marketplace add Playgama/playgama-plugins
-codex plugin add playgama-ad@playgama-plugins
-```
-
-**Google Antigravity:** the manifest is in `.antigravity-plugin/` and the server in `mcp_config.json`.
-
-**First use.** Sign in to Playgama once, in the browser that opens, and allow the connection: in Claude Code run
-`/mcp` and choose `plugin:playgama-ad:playgama-ad`; in Codex run `codex mcp login playgama-ad`. No Playgama account
-yet? Create one on the same page: after you confirm your email, the browser returns you to the connection. There is
-no token to copy. A Playgama account without an ad account gets one when the agent adds its first site; in a cabinet
-without a publisher account, its Owner gets one the same way. You can see and revoke connected agents at
+Add the plugin from Claude's plugin directory. The first time Claude uses a Playgama Ad tool, sign in to your Playgama
+account in the browser that opens and allow the connection. No account yet? Create one on the same page. An account
+without an ad account gets one when Claude adds its first site. You can see and end these connections at
 [ads.playgama.com/agents](https://ads.playgama.com/agents).
 
 ## What it needs
 
 - A Playgama account, or an email to create one with.
-- A site you can change and deploy, and its domain: ads.txt is published there.
+- A site you own, can change and deploy, and its domain: ads.txt is published there.
 
 ## What it runs and sends
 
 - **The MCP server** at `https://ads.playgama.com/mcp` acts on your own ad account only, after you sign in. Through it
-  the agent adds, switches and removes sites, creates, edits and deletes the ad units of Prebid.js sites, sets the
-  consent banner source and banner refresh of Ad SDK sites, and asks Playgama to fetch a site's public ads.txt.
-  Tools that replace or remove something are marked destructive, so your client asks first. The agent can do what
-  your role in the cabinet allows: a Viewer's agent only reads.
-- **Terms.** The agent can't accept an integration's terms: the tool answers a link, and you accept in the browser.
-- **The skill** runs nothing of its own: it has no scripts and no hooks. It reads Playgama's public documentation and
-  the Prebid.js bidder page, and edits your project's files as any coding task does.
+  Claude adds, switches and removes sites, creates, edits and deletes ad units, sets the consent banner source and
+  banner refresh, and asks Playgama to fetch a site's public ads.txt. Tools that replace or remove something are marked
+  destructive, so Claude asks first. Claude can do only what your role in the account allows.
+- **Terms.** Claude can't accept an integration's terms: the tool answers a link, and you accept in the browser.
+- **Money.** The plugin reads revenue figures. It buys nothing and moves no money.
+- **On your machine** the skill brings no code of its own: Claude edits your project's files, as in any coding task,
+  and opens your site in a browser to check the ads.
+
+## Support
+
+[Contact Playgama Ad support](https://wiki.playgama.com/playgama-ad/resources/contact-and-support), or read the
+[documentation](https://wiki.playgama.com/playgama-ad).
 
 ## Licence
 
-The code and texts are licensed under the [Apache License 2.0](../LICENSE). The Playgama names and logos belong to
-Playgama and are not covered by that licence: [TRADEMARKS.md](../TRADEMARKS.md) says how you may use them. Changes are
-in [CHANGELOG.md](CHANGELOG.md).
+The code and texts are licensed under the Apache License 2.0. The Playgama names and logos belong to Playgama and are
+not covered by that licence.

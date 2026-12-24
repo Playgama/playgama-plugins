@@ -1,19 +1,10 @@
 # Changelog
 
-## 0.2.0
+## 0.2.0, the Claude directory edition
 
-The skill audits a site that is already published, without access to its project.
+The first version for Anthropic's Claude directory. It does what Playgama's full edition does:
 
-- "Audit my site" or "why are there no ads on my site": the agent compares the account, the live pages and the
-  figures, and reports what is broken and who fixes it, what works and what it could not verify. It clicks no ads and
-  changes nothing without the user's agreement; only the ads.txt check result is saved.
-- The skill no longer tells the agent to move a site from an older Ad SDK version to the current one.
-
-## 0.1.0
-
-The first version.
-
-- The Playgama Ad MCP server, `playgama-ad`, at `https://ads.playgama.com/mcp`. Claude Code reads it from
-  `.claude-plugin/plugin.json`, Codex from `codex-mcp.json` and Antigravity from `mcp_config.json`.
-- The `playgama-ad` skill: the Playgama Ad SDK or Prebid.js by the user's choice, the site and its ad units, ads.txt,
-  the integration checklist and the method for revenue questions.
+- The skill carries its own reference for the Playgama Ad SDK and for the `playgama` bidder in Prebid.js, so the agent
+  reads no outside pages to integrate the ads.
+- The skill names no web addresses or email addresses. The plugin's description covers Claude only.
+- Consent and storage settings of a Prebid.js site are explained to the user, who decides on them.

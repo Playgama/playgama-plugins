@@ -2,35 +2,34 @@
   "name": "playgama-ad",
   "displayName": "Playgama Ad",
   "version": "0.2.0",
-  "description": "Monetize a website with Playgama Ad from an agent: register the site, choose the Playgama Ad SDK or Prebid.js, set up ad units, ads.txt and the consent banner, and read the revenue. Its skill wires the ads into the project, checks the integration and explains revenue changes.",
+  "description": "Monetize your own website or web game with Playgama Ad from an agent: register the site, choose the Playgama Ad SDK or Prebid.js, set up ad units, ads.txt and the consent banner, and read ad revenue. Its skill adds banner, interstitial and rewarded ads to the project, checks the integration, audits a published site and explains changes in ad revenue, CPM and impressions.",
   "author": {
-    "name": "Playgama",
-    "email": "partners@playgama.com",
-    "url": "https://playgama.com"
+    "name": "Playgama"
   },
   "homepage": "https://ads.playgama.com",
   "license": "Apache-2.0",
   "keywords": [
     "playgama",
-    "playgama-ad",
+    "website-monetization",
     "monetization",
-    "ads",
+    "ad-monetization",
     "publishers",
-    "web-games",
-    "prebid",
+    "ad-revenue",
     "ads-txt",
+    "prebid",
+    "header-bidding",
+    "rewarded-ads",
+    "interstitial-ads",
+    "banner-ads",
+    "web-games",
+    "html5-games",
     "mcp"
   ],
-  "repository": "https://github.com/Playgama/playgama-plugins",
   "mcpServers": {
     "playgama-ad": {
       "type": "http",
       "url": "https://ads.playgama.com/mcp"
     }
   },
-  "icon": "./assets/logo.png",
-  "documentationUrl": "https://wiki.playgama.com/playgama-ad",
-  "supportUrl": "https://wiki.playgama.com/playgama-ad/resources/contact-and-support",
-  "privacyPolicyUrl": "https://playgama.com/confidential",
-  "termsOfServiceUrl": "https://playgama.com/termsofuse"
+  "privacyPolicyUrl": "https://playgama.com/confidential"
 }
