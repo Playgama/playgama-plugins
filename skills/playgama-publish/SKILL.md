@@ -56,6 +56,7 @@ takes Bridge 2.2.0 or newer. If the game doesn't have it, or has v1, use the `pl
    ```bash
    node scripts/pack.mjs dist --name coin-town-1.4.2
    ```
+   Each `.html` or `.htm` file must be 10 MB or smaller when unpacked.
    The zip holds the folder's contents with `index.html` at the top and no system files, and the script prints the
    exact `contentSize` in bytes. Put the version in the name: the form keeps every archive it gets, and the name is how
    a person tells them apart.
@@ -73,8 +74,9 @@ Share the URLs as returned. On mobile, the game URL must be reachable from the p
 1. `start_archive_upload` with the name and the `contentSize` from `pack.mjs`.
 2. PUT the zip to `uploadUrl` with exactly the headers it answered, within the hour. curl does it on every system; on
    Windows call it curl.exe, because plain curl in PowerShell is a different command.
-3. `confirm_archive_upload`, then poll `get_archive_status` every 15 seconds or so until `state.status` leaves
-   CHECKING.
+3. Call `confirm_archive_upload` and check `processing` first. Poll `get_archive_status` every 15 seconds while PENDING.
+   On FAILED, show `errorMessage` and `errorCode` and request a corrected ZIP. Stop here for that upload.
+   On DONE, poll until `state.status` leaves CHECKING.
 4. On PROBLEM or NOT_CHECKED, give the developer `state.message` word for word: it names what is wrong. Fix it, pack
    a new version and upload again. `bridgeSdk: NOT_FOUND` goes to the `playgama-bridge` skill, and
    `get_archive_qa_tool_link` with `mode: certification` shows why Bridge didn't start.
