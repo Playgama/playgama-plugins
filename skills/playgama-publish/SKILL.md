@@ -213,8 +213,11 @@ the same tools.
 ## In a chat app (claude.ai, ChatGPT)
 
 There the upload's PUT runs in the chat's code sandbox, which needs network access to reach the upload URL. If the PUT
-fails, give the developer the zip and the covers to upload in the console at developer.playgama.com, then carry on with
-the form and publishing for qualification through the tools.
+can't reach it, don't retry: give the developer the zip, the covers and any other files still to upload, with the
+`consoleUrl` the start answered. They add the files to the game's form there and press Save Changes; until they save,
+the files aren't in the game. Don't change the form until they say it's saved, because their save writes every field as
+their page loaded it. Then read `get_launch_steps` again, take the new build's `archiveId` from it, drop the ids of the
+unfinished starts, and carry on with the form and publishing for qualification through the tools.
 
 ## Rules
 
