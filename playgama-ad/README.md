@@ -19,7 +19,7 @@ Try:
 
 | Part | What it does |
 |---|---|
-| **Playgama Ad MCP server** | Your ad account: its sites and their integration, ad units, the ads.txt lines to publish and the check of them, the consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit |
+| **Playgama Ad MCP server** | Your ad account: its sites and their integration, ad units, the ads.txt lines to publish and the check of them, the consent banner source, banner refresh, and impressions, clicks and net revenue of your Ad SDK sites by day and by placement. It also reads Playgama Ad's live documentation |
 | **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js and follows your choice, registers the site, adds the ads, checks the integration against a checklist, audits a published site, and reads revenue by a fixed method |
 
 The server's tools:
@@ -27,7 +27,8 @@ The server's tools:
 | Tool | What it does | Changes the account |
 |---|---|---|
 | `get_ad_account` | Your accounts: client id, level, sites, ad units, placements, banner refresh | no |
-| `get_ad_revenue` | Impressions, clicks and net revenue: totals, by day, by ad unit | no |
+| `get_ad_revenue` | Impressions, clicks and net revenue of Ad SDK sites: totals, by day, by placement | no |
+| `get_ad_docs` | The live documentation of Playgama Ad: the list of pages, or one page | no |
 | `add_site` | Adds a site; the first one creates your ad account | adds |
 | `check_ads_txt` | Fetches a site's ads.txt and compares it with the expected lines | saves the result |
 | `create_ad_unit` | Creates an ad unit for a Prebid.js site | adds |
@@ -57,8 +58,8 @@ without an ad account gets one when Claude adds its first site. You can see and 
   destructive, so Claude asks first. Claude can do only what your role in the account allows.
 - **Terms.** Claude can't accept an integration's terms: the tool answers a link, and you accept in the browser.
 - **Money.** The plugin reads revenue figures. It buys nothing and moves no money.
-- **On your machine** the skill brings no code of its own: Claude edits your project's files, as in any coding task,
-  and opens your site in a browser to check the ads.
+- **On your machine** the skill brings no code of its own. Claude reads Playgama Ad's documentation through the server,
+  edits your project's files, as in any coding task, and opens your site in a browser to check the ads.
 
 ## Support
 
