@@ -16,7 +16,7 @@ Try:
 
 | Part | What it does |
 |---|---|
-| **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and impressions, clicks and net revenue by day and by ad unit. It also reads Playgama Ad's live documentation |
+| **Playgama Ad MCP server** (`playgama-ad`) | Your ad account: its CLID, sites and their integration, ad units, the ads.txt lines to publish and the check of them, consent banner source, banner refresh, and impressions, clicks and net revenue by day and by placement. It also reads Playgama Ad's live documentation |
 | **playgama-ad** | Looks at the project, proposes the Playgama Ad SDK or Prebid.js with the `playgama` bidder and follows your choice, registers the site, wires the ads in from the live documentation, checks the integration against a checklist, audits a published site, and reads revenue by a fixed method |
 
 The server's tools:
@@ -24,7 +24,7 @@ The server's tools:
 | Tool | What it does | Changes the account |
 |---|---|---|
 | `get_ad_account` | Your accounts: CLID, level, sites, ad units, placements, banner refresh | no |
-| `get_ad_revenue` | Impressions, clicks and net revenue: totals, by day, by ad unit | no |
+| `get_ad_revenue` | Impressions, clicks and net revenue: totals, by day, by placement | no |
 | `get_ad_docs` | The live documentation of Playgama Ad: the list of pages, or one page | no |
 | `add_site` | Adds a site; the first one creates your ad account | adds |
 | `check_ads_txt` | Fetches a site's ads.txt and compares it with the expected lines | saves the result |

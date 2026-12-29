@@ -18,7 +18,7 @@ each with its CLID.
 | Tool | What it does |
 |---|---|
 | `get_ad_account` | Reads every account: CLID, `stage`, sites, ad units, placements, banner refresh, terms still to accept |
-| `get_ad_revenue` | Reads impressions, clicks and net revenue: totals, by UTC day, by ad unit |
+| `get_ad_revenue` | Reads impressions, clicks and net revenue: totals, by UTC day, by placement |
 | `get_ad_docs` | Reads the live documentation of Playgama Ad: the list of pages, or one page |
 | `add_site` | Adds a site to an account; with a `name` and no `clid`, creates the user's first account |
 | `switch_site_integration` | Moves a site to the other integration |
