@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+Revenue is described as the Playgama Ad MCP server answers it: totals, by day and by placement, not by ad unit.
+
+- The method of explaining a change in revenue looks at placements.
+- The skill says that Prebid.js sites are not in the revenue report yet.
+
 ## 0.3.0
 
 The skill reads the documentation through the Playgama Ad MCP server.
