@@ -4,6 +4,9 @@
 
 - playgama-publish and playgama-bridge: follow the archive check's retry instructions on NOT_CHECKED,
   even if the check did not detect Bridge.
+- playgama-publish, in a chat app: when the upload can't leave the sandbox, the agent gives the developer the files and
+  the link to the game's form, asks them to press Save Changes and leaves the form alone until they have. Needs the
+  server with `consoleUrl`.
 
 ## 1.7.2
 
